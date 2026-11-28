@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-section="proj">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>oeel · lot0x2c</title>
+<link rel="stylesheet" href="../../style.css?v=directory">
+<script src="../../qc.js"></script>
+</head>
+<body>
+<main>
+<p class="back"><span class="host">lot0x2c</span>:<a href="../../index.html">~</a>/<a href="../index.html">proj</a>/<span class="cwd">oeel</span><span class="host">$</span></p>
+<h1>oeel</h1>
+<p>oeel is a file tree in an Emacs side window that you edit like text, in
+the spirit of <a href="https://github.com/stevearc/oil.nvim">oil.nvim</a>.
+Folders open in place, and indentation shows which folder a line is in. Edit
+the lines, save, and the files on disk change to match. Source on <a href="https://github.com/lot0x2c/oeel">GitHub</a>.</p>
+<pre> ~/code/project/
+- src/
+    main.el
+    util.el
++ test/
+  README.md</pre>
+<details class="mini" open>
+<summary>contents</summary>
+<ol>
+<li><a href="#what-an-edit-does">what an edit does</a></li>
+<li><a href="#install">install</a></li>
+<li><a href="#use">use</a></li>
+<li><a href="#safety">safety</a></li>
+</ol>
+</details>
+<details class="sec" id="what-an-edit-does">
+<summary>What an edit does</summary>
+<table>
+<tr>
+<th>you do this in the drawer</th>
+<th>saving does this</th>
+</tr>
+<tr>
+<td>delete a line (<code>dd</code>)</td>
+<td>moves the file to the trash</td>
+</tr>
+<tr>
+<td>change a name (<code>cw</code>, <code>i</code>, …)</td>
+<td>renames it</td>
+</tr>
+<tr>
+<td>cut a line, paste it under another folder</td>
+<td>moves it</td>
+</tr>
+<tr>
+<td>copy a line, paste it, give it a new name</td>
+<td>copies it</td>
+</tr>
+<tr>
+<td>type a new line (<code>o</code>)</td>
+<td>creates a file</td>
+</tr>
+<tr>
+<td>type a name ending in <code>/</code></td>
+<td>creates a folder</td>
+</tr>
+<tr>
+<td>type <code>a/b/c.txt</code></td>
+<td>creates the folders and the file</td>
+</tr>
+<tr>
+<td>indent a line under a folder (<code>&gt;&gt;</code>)</td>
+<td>moves it into that folder</td>
+</tr>
+</table>
+<p>Nothing touches the disk until you save (<code>:w</code>, <code>C-x C-s</code> or <code>C-c C-c</code>). Saving lists every change and
+asks before doing any of them.</p>
+</details>
+<details class="sec" id="install">
+<summary>Install</summary>
+<p>Needs Emacs 29.1 or newer. <a href="https://github.com/rainstorm/nerd-icons.el">nerd-icons</a> adds icons
+when it's installed, and <a href="https://github.com/emacs-evil/evil">evil</a> adds the vim keys. The package is called <code>oeel-drawer</code>.</p>
+<p>Doom Emacs, in <code>packages.el</code>:</p>
+<pre>(package! oeel-drawer :recipe (:host github :repo "lot0x2c/oeel"))</pre>
+<p>Emacs 30, with the built-in <code>use-package</code>:</p>
+<pre>(use-package oeel-drawer
+  :vc (:url "https://github.com/lot0x2c/oeel")
+  :bind ("C-c d" . oeel-drawer-toggle))</pre>
+<p>Emacs 29: <code>M-x package-vc-install RET https://github.com/lot0x2c/oeel</code>.</p>
+</details>
+<details class="sec" id="use">
+<summary>Use</summary>
+<table>
+<tr>
+<th>command</th>
+<th>what it does</th>
+</tr>
+<tr>
+<td><code>oeel-drawer-toggle</code></td>
+<td>show or hide the drawer; hiding keeps open folders and edits</td>
+</tr>
+<tr>
+<td><code>oeel-drawer-focus</code></td>
+<td>show the drawer and move into it, onto the file you're in</td>
+</tr>
+<tr>
+<td><code>oeel-drawer-reveal</code></td>
+<td>show the drawer with the current file's folders open</td>
+</tr>
+</table>
+<p>No global keys are bound. Inside the drawer every editing key works as
+usual, because it's a text buffer. On top of that, <code>RET</code> or <code>l</code> opens a file or folder, <code>h</code> closes a folder, <code>-</code> goes up, <code>.</code> makes a folder the root and <code>gh</code> shows dotfiles.</p>
+</details>
+<details class="sec" id="safety">
+<summary>Safety</summary>
+<ul>
+<li>Every change is listed before it happens.</li>
+<li>Deleted files go to the system trash.</li>
+<li>Nothing is overwritten: saving refuses a name that already exists, and
+refuses names with <code>..</code>, <code>~</code> or a leading <code>/</code>.</li>
+<li>Renames go through a temporary folder, so swapping two names
+(<code>a</code>→<code>b</code>, <code>b</code>→<code>a</code>) works.</li>
+<li>Buffers visiting a renamed or moved file follow it to its new name.</li>
+</ul>
+<p>oeel is free software under the GPL, version 3 or later.</p>
+</details>
+<script>(function () {
+  function go() {
+    var d = document.getElementById(location.hash.slice(1));
+    if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); }
+  }
+  addEventListener("hashchange", go);
+  document.addEventListener("click", function (e) {
+    if (e.target.closest(".mini a")) setTimeout(go);
+  });
+  go();
+})();</script>
+</main>
+<!-- nav -->
+<nav class="site">
+<p class="prompt"><a href="../../index.html">lot0x2c:~$</a></p>
+<ul class="tree">
+<li class="f folder-home"><details><summary><a href="../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../../home/now/index.html">now</a></li><li><a href="../../home/about/index.html">about</a></li><li><a href="../../home/desk/index.html">desk</a></li><li><a href="../../home/contact/index.html">contact</a></li></ul></details></li>
+<li class="f folder-notes"><details><summary><a href="../../notes/index.html">notes</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../notes/computer-systems/index.html">computer-systems</a><span class="sl">/</span></summary><ul><li><a href="../../notes/computer-systems/number-representation/index.html">number-representation</a></li><li><a href="../../notes/computer-systems/assembly/index.html">assembly</a></li><li><a href="../../notes/computer-systems/memory-hierarchy/index.html">memory-hierarchy</a></li><li><a href="../../notes/computer-systems/code-optimization/index.html">code-optimization</a></li></ul></details></li><li class="f"><details><summary><a href="../../notes/mathematics/index.html">mathematics</a><span class="sl">/</span></summary><ul><li><a href="../../notes/mathematics/graph-theory/index.html">graph-theory</a></li><li><a href="../../notes/mathematics/real-analysis/index.html">real-analysis</a></li></ul></details></li><li class="f"><details><summary><a href="../../notes/formal-methods/index.html">formal-methods</a><span class="sl">/</span></summary><ul><li><a href="../../notes/formal-methods/proverif/index.html">proverif</a></li></ul></details></li></ul></details></li>
+<li class="f folder-writing"><details><summary><a href="../../writing/index.html">writing</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../writing/essays/index.html">essays</a><span class="sl">/</span></summary><ul><li><a href="../../writing/essays/iem-signatures/index.html">iem-signatures</a></li><li><a href="../../writing/essays/random-vs-secure/index.html">random-vs-secure</a></li><li><a href="../../writing/essays/why-nixos/index.html">why-nixos</a></li></ul></details></li><li class="f"><details><summary><a href="../../writing/tutorials/index.html">tutorials</a><span class="sl">/</span></summary><ul><li><a href="../../writing/tutorials/regex/index.html">regex</a></li><li><a href="../../writing/tutorials/openbsd/index.html">openbsd</a></li><li><a href="../../writing/tutorials/fractals-in-gimp/index.html">fractals-in-gimp</a></li></ul></details></li><li><a href="../../writing/fragments/index.html">fragments</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-library"><details><summary><a href="../../library/index.html">library</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../library/books/index.html">books</a><span class="sl">/</span></summary><ul><li><a href="../../library/books/white-nights/index.html">white-nights</a></li><li><a href="../../library/books/the-stranger/index.html">the-stranger</a></li><li><a href="../../library/books/the-trial/index.html">the-trial</a></li><li><a href="../../library/books/metamorphosis/index.html">metamorphosis</a></li><li><a href="../../library/books/crime-and-punishment/index.html">crime-and-punishment</a></li><li><a href="../../library/books/1984/index.html">1984</a></li><li><a href="../../library/books/animal-farm/index.html">animal-farm</a></li></ul></details></li><li class="f"><details><summary><a href="../../library/papers/index.html">papers</a><span class="sl">/</span></summary><ul><li><a href="../../library/papers/tor/index.html">tor</a></li><li><a href="../../library/papers/new-directions/index.html">new-directions</a></li></ul></details></li><li><a href="../../library/reading-log/index.html">reading-log</a></li><li><a href="../../library/bookmarks/index.html">bookmarks</a></li></ul></details></li>
+<li class="f folder-proj"><details open><summary><a href="../index.html">proj</a><span class="sl">/</span></summary><ul><li><a href="../candyflip/index.html">candyflip</a></li><li><a href="index.html" aria-current="page">oeel</a></li><li><a href="../experiments/index.html">experiments</a><span class="sl">/</span></li><li><a href="../graveyard/index.html">graveyard</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-log"><details><summary><a href="../../log/index.html">log</a><span class="sl">/</span></summary><ul><li><a href="../../log/news/index.html">news</a><span class="sl">/</span></li><li><a href="../../log/changelog/index.html">changelog</a></li></ul></details></li>
+<li class="f folder-etc"><details><summary><a href="../../etc/index.html">etc</a><span class="sl">/</span></summary><ul><li><a href="../../etc/colophon/index.html">colophon</a></li><li><a href="../../etc/mirrors/index.html">mirrors</a></li><li><a href="../../etc/neighbours/index.html">neighbours</a></li><li><a href="../../etc/sitemap/index.html">sitemap</a></li><li><a href="../../etc/feed.xml">feed.xml</a></li></ul></details></li>
+</ul>
+</nav>
+<footer class="eof">
+<p>EOF</p>
+<p>[<a href="https://github.com/lot0x2c/lot0x2c.github.io/blob/main/proj/oeel/index.html">html</a>] [<a href="../../etc/feed.xml">rss</a>] [<a href="http://x7j2xv6vreo66zj2vxlnz2akw4d2bojatkwkgtp2qf7m3euayinvmuvd.onion/">tor</a>] [<a href="https://github.com/lot0x2c/lot0x2c.github.io">source</a>]</p>
+</footer>
+<!-- /nav -->
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-section="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>read assembly, even if you never write it · lot0x2c</title>
+<link rel="stylesheet" href="../../../style.css?v=directory">
+<script src="../../../qc.js"></script>
+</head>
+<body>
+<main>
+<p class="back"><span class="host">lot0x2c</span>:<a href="../../../index.html">~</a>/<a href="../../index.html">notes</a>/<a href="../index.html">computer-systems</a>/<span class="cwd">assembly</span><span class="host">$</span></p>
+<h1>read assembly, even if you never write it</h1>
+<table class="meta">
+<tr><th>created</th><td>2026-11-27</td></tr>
+<tr><th>modified</th><td>2026-11-27</td></tr>
+<tr><th>status</th><td><span class="st st-wip">[wip]</span></td></tr>
+<tr><th>source</th><td>dive into systems ch. 7</td></tr>
+<tr><th>tags</th><td>x86-64, assembly</td></tr>
+</table>
+<p>You should be able to read x86-64 assembly, even if you never write any. It's what
+your C actually turns into, and some bugs only make sense at that level. This is my
+write-up of lecture 4 of computer systems (64-bit x86 assembly, 16 Oct 2026), which
+follows chapters 5 and 7 of
+<a href="https://diveintosystems.org/book/index.html">Dive Into Systems</a>.</p>
+<p>By "assembly" I mean the human-readable spelling of machine code: one line per
+instruction the CPU runs. The syntax here is AT&amp;T, which is what
+<code>objdump</code> and gcc print on Linux. In AT&amp;T syntax the destination comes
+last.</p>
+<details open id="contents">
+<summary>contents</summary>
+<ol>
+<li><a href="#who-needs-this">Who needs this</a></li>
+<li><a href="#the-machine">The machine</a></li>
+<li><a href="#registers">Registers</a></li>
+<li><a href="#reading-an-operand">Reading an operand</a></li>
+<li><a href="#five-instructions">Five instructions</a></li>
+<li><a href="#one-function-step-by-step">One function, step by step</a></li>
+<li><a href="#if-and-while-are-just-jumps">if and while are just jumps</a></li>
+<li><a href="#nobody-writes-assembly-any-more">"Nobody writes assembly any more"</a></li>
+<li><a href="#what-to-do-with-this">What to do with this</a></li>
+</ol>
+</details>
+<details>
+<summary>Who needs this</summary>
+<span id="who-needs-this"></span>
+<p>The lecture lists four groups:</p>
+<ul>
+<li>people writing operating systems, which are mostly C with some assembly</li>
+<li>anyone chasing a detail the abstraction hides</li>
+<li>embedded programmers whose hardware can't fit a compiled program</li>
+<li>people doing vulnerability analysis</li>
+</ul>
+<p>The second group is everyone who programs in C, eventually. Here's the lecture's
+example:</p>
+<pre>int adder()  { int a; return a + 2; }
+int assign() { int y = 40; return y; }
+
+int main(void) {
+    int x;
+    assign();
+    x = adder();
+    printf("x is: %d\n", x);
+}</pre>
+<p><code>a</code> is never set, so in C terms the answer is "undefined". At the
+machine level there's a likelier answer: 42. <code>assign</code> and
+<code>adder</code> are each called from <code>main</code>, so their stack frames sit
+at the same address. <code>y = 40</code> is left behind in a slot, and
+<code>adder</code>'s <code>a</code> uses the same slot. I haven't compiled it, and
+with optimisation on it could print anything. But you can't even guess at the 42
+without knowing what a stack frame is. An uninitialised variable isn't empty. It's
+full of the last thing someone left there.</p>
+</details>
+<details>
+<summary>The machine</summary>
+<span id="the-machine"></span>
+<p>The model underneath is the von Neumann architecture: one memory holding both
+program and data, and a CPU that loops forever.</p>
+<pre>        +--------------------------------------+
+        |                                      v
+     fetch  ->  decode  ->  execute  ->  store result
+   (read the    (work out     (do it in     (write to a
+   instruction  what it is)    the ALU)     register or
+   at %rip)                                  memory)</pre>
+<p>Which instructions exist, how they're encoded in bytes, which registers there are,
+and what each instruction does to them is called the <b>instruction set
+architecture</b>, or ISA. x86 is one ISA (Intel and AMD); ARM64 and MIPS are others.
+x86 grew from the 4-bit 4004 (1971), through 16-bit (8086, 1978) and 32-bit (i386,
+1985), to 64-bit in 2004. It kept everything on the way, which explains a lot about
+it.</p>
+</details>
+<details>
+<summary>Registers</summary>
+<span id="registers"></span>
+<p>A register is a named slot inside the CPU, the fastest storage there is. x86-64 has
+16 general ones, each 64 bits:</p>
+<pre>%rax %rbx %rcx %rdx %rdi %rsi %rsp %rbp %r8 ... %r15     and %rip</pre>
+<p>Most are general-purpose, but some have a job by convention:</p>
+<ul>
+<li><code>%rsp</code>: stack pointer, the top of the stack</li>
+<li><code>%rbp</code>: base pointer, the bottom of the current function's frame</li>
+<li><code>%rip</code>: instruction pointer, the address of the next instruction (also called the program counter)</li>
+<li><code>%rdi %rsi %rdx %rcx %r8 %r9</code>: the first six arguments, in that order</li>
+<li><code>%rax</code>: the return value</li>
+</ul>
+<p>The same register has smaller names for its lower parts. <code>%eax</code> is
+the low 32 bits of <code>%rax</code>, and <code>%edi</code> the low 32 of
+<code>%rdi</code>. An <code>int</code> is 32 bits, so <code>int</code> code uses the
+<code>e</code> names.</p>
+</details>
+<details>
+<summary>Reading an operand</summary>
+<span id="reading-an-operand"></span>
+<p>An instruction is an opcode followed by operands: <code>add $0x2, %eax</code>
+means "add 2 to eax". An operand is one of three things:</p>
+<ul>
+<li><code>$0x2</code>: a constant. The <code>$</code> means "this number itself"</li>
+<li><code>%rax</code>: a register</li>
+<li><code>-0x4(%rbp)</code>: memory, at an address worked out from registers and constants</li>
+</ul>
+<p>The general memory form is <code>D(B, I, S)</code>, meaning the address
+<code>D + B + I*S</code>. That's made for arrays: base address, index, element size.
+The lecture's exercise, with my working:</p>
+<pre>memory              registers
+0x804  0xCA         %rax  0x804
+0x808  0xFD         %rbx  0x10
+0x80c  0x12         %rcx  0x4
+0x810  0x1E         %rdx  0x1
+
+operand            address worked out           value
+%rcx               (a register)                 0x4
+(%rax)             0x804                        0xCA
+$0x808             (a constant)                 0x808
+0x808              0x808                        0xFD
+0x8(%rax)          0x804 + 8       = 0x80c      0x12
+(%rax,%rcx)        0x804 + 4       = 0x808      0xFD
+0x4(%rax,%rcx)     4 + 0x804 + 4   = 0x80c      0x12
+0x800(,%rdx,4)     0x800 + 1*4     = 0x804      0xCA
+(%rax,%rdx,8)      0x804 + 1*8     = 0x80c      0x12</pre>
+<p>The one that catches people is <code>$0x808</code> against <code>0x808</code>.
+With a dollar sign it's the number. Without, it's whatever is stored at that
+address.</p>
+</details>
+<details>
+<summary>Five instructions</summary>
+<span id="five-instructions"></span>
+<ul>
+<li><code>mov S, D</code>: copy S into D</li>
+<li><code>add S, D</code>: D = D + S</li>
+<li><code>sub S, D</code>: D = D - S</li>
+<li><code>push S</code>: put S on the stack</li>
+<li><code>pop D</code>: take the top of the stack into D</li>
+</ul>
+<p>The last two are shorthand. The stack grows down, toward lower addresses, so:</p>
+<pre>push S   =   sub $0x8, %rsp        pop D   =   mov (%rsp), D
+             mov S, (%rsp)                     add $0x8, %rsp</pre>
+<p>"Push" makes the stack bigger by making <code>%rsp</code> smaller.</p>
+</details>
+<details>
+<summary>One function, step by step</summary>
+<span id="one-function-step-by-step"></span>
+<pre>int adder2(int a) { return a + 2; }        /* called with a = 40 */
+
+1149: endbr64
+114d: push %rbp
+114e: mov  %rsp,%rbp
+1151: mov  %edi,-0x4(%rbp)
+1154: mov  -0x4(%rbp),%eax
+1157: add  $0x2,%eax
+115a: pop  %rbp
+115b: ret</pre>
+<p>The lecture traces it with these starting values: <code>%edi</code> = 0x28 (40,
+the argument), <code>%rsp</code> = 0xfd28, <code>%rbp</code> = 0xfd40 (main's
+frame), and <code>%eax</code> = 0x123, which is leftover junk.</p>
+<pre>after       %rip   %rsp    %rbp    %eax   what happened
+-----       ----   ----    ----    ----   -------------
+endbr64     114d   fd28    fd40    123    a marker for control-flow protection; no effect here
+push %rbp   114e   fd20    fd40    123    save main's base pointer at 0xfd20
+mov         1151   fd20    fd20    123    this frame's base = current top
+mov %edi    1154   fd20    fd20    123    store a (0x28) at 0xfd1c
+mov to eax  1157   fd20    fd20    28     load a back
+add $2      115a   fd20    fd20    2a     0x2a = 42, the return value
+pop %rbp    115b   fd28    fd40    2a     main's base pointer is back
+ret         ...    ...                    jump to the return address at the top</pre>
+<p>The stack at its deepest point, high addresses at the top:</p>
+<pre>0xfd28  | return address into main |  &lt;- %rsp on entry
+0xfd20  | saved %rbp = 0xfd40      |  &lt;- %rsp and %rbp after the mov
+0xfd1c  | a = 0x28                 |  &lt;- -0x4(%rbp)</pre>
+<p>Storing <code>a</code> to memory and loading it straight back looks pointless, and
+it is. That's what <code>-O0</code> code looks like: every variable lives in memory
+so the debugger can find it. With optimisation on this function is one
+instruction.</p>
+</details>
+<details>
+<summary>if and while are just jumps</summary>
+<span id="if-and-while-are-just-jumps"></span>
+<p>Assembly has no <code>if</code> and no loops. It has <code>cmp</code>, which
+compares two values and sets flags, and jumps that go somewhere depending on those
+flags.</p>
+<pre>int getSmallest(int x, int y) {
+    int smallest;
+    if (x &gt; y) smallest = y;
+    else       smallest = x;
+    return smallest;
+}
+
+1131: mov  %edi,-0x14(%rbp)      x
+1134: mov  %esi,-0x18(%rbp)      y
+1137: mov  -0x14(%rbp),%eax      eax = x
+113a: cmp  -0x18(%rbp),%eax      compare x with y
+113d: jle  1147                  if x &lt;= y, go to the else branch
+113f: mov  -0x18(%rbp),%eax      then: smallest = y
+1142: mov  %eax,-0x4(%rbp)
+1145: jmp  114d                  skip the else
+1147: mov  -0x14(%rbp),%eax      else: smallest = x
+114a: mov  %eax,-0x4(%rbp)
+114d: mov  -0x4(%rbp),%eax       return smallest</pre>
+<p>The condition is inverted. C says "if x &gt; y, do this". The assembly says "if
+x &lt;= y, jump past this". It's the same decision, written as a way around the code.
+(The text I took from the slides shows <code>0x14(%rbp)</code> at 1137, without the
+minus. I'm fairly sure that's the PDF losing a sign, since x was stored at
+<code>-0x14</code>.)</p>
+<p>A loop is the same thing, pointing backwards:</p>
+<pre>int sumUp(int n) {
+    int total = 0, i = 1;
+    while (i &lt;= n) { total += i; i++; }
+    return total;
+}
+
+1134: movl $0x0,-0x8(%rbp)       total = 0
+113b: movl $0x1,-0x4(%rbp)       i = 1
+1142: jmp  114e                  go test the condition first
+1144: mov  -0x4(%rbp),%eax       body: total += i
+1147: add  %eax,-0x8(%rbp)
+114a: addl $0x1,-0x4(%rbp)             i++
+114e: mov  -0x4(%rbp),%eax       test: i &lt;= n ?
+1151: cmp  -0x14(%rbp),%eax
+1154: jle  1144                  yes: back to the body
+1156: mov  -0x8(%rbp),%eax       return total</pre>
+<p>gcc puts the test at the bottom and jumps to it once at the start. That way each
+iteration costs one conditional jump instead of a conditional jump plus an
+unconditional one.</p>
+</details>
+<details>
+<summary>"Nobody writes assembly any more"</summary>
+<span id="nobody-writes-assembly-any-more"></span>
+<p>Mostly true, and it doesn't matter. The claim is about writing. This piece is about
+reading.</p>
+<p>The compiler writes the assembly and you read it when something doesn't make sense
+in C: a variable that "remembers" a value from another function, a loop that's slower
+than it should be, a crash at an address with no line number. The lecture also shows
+functions and arrays in C. Their assembly is built from the same parts: arguments
+in <code>%rdi</code> and <code>%rsi</code>, and array elements read with the
+<code>(B, I, S)</code> form above.</p>
+</details>
+<details>
+<summary>What to do with this</summary>
+<span id="what-to-do-with-this"></span>
+<p>Take any small C file and run:</p>
+<pre>gcc -O0 -c file.c &amp;&amp; objdump -d file.o</pre>
+<p>Then do it again with <code>-O2</code> and compare. Read each line with the
+register list open next to it. Start with a function you already understand, so the
+only new thing is the assembly.</p>
+</details>
+</main>
+<!-- nav -->
+<nav class="site">
+<p class="prompt"><a href="../../../index.html">lot0x2c:~$</a></p>
+<ul class="tree">
+<li class="f folder-home"><details><summary><a href="../../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../../../home/now/index.html">now</a></li><li><a href="../../../home/about/index.html">about</a></li><li><a href="../../../home/desk/index.html">desk</a></li><li><a href="../../../home/contact/index.html">contact</a></li></ul></details></li>
+<li class="f folder-notes"><details open><summary><a href="../../index.html">notes</a><span class="sl">/</span></summary><ul><li class="f"><details open><summary><a href="../index.html">computer-systems</a><span class="sl">/</span></summary><ul><li><a href="../number-representation/index.html">number-representation</a></li><li><a href="index.html" aria-current="page">assembly</a></li><li><a href="../memory-hierarchy/index.html">memory-hierarchy</a></li><li><a href="../code-optimization/index.html">code-optimization</a></li></ul></details></li><li class="f"><details><summary><a href="../../mathematics/index.html">mathematics</a><span class="sl">/</span></summary><ul><li><a href="../../mathematics/graph-theory/index.html">graph-theory</a></li><li><a href="../../mathematics/real-analysis/index.html">real-analysis</a></li></ul></details></li><li class="f"><details><summary><a href="../../formal-methods/index.html">formal-methods</a><span class="sl">/</span></summary><ul><li><a href="../../formal-methods/proverif/index.html">proverif</a></li></ul></details></li></ul></details></li>
+<li class="f folder-writing"><details><summary><a href="../../../writing/index.html">writing</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../../writing/essays/index.html">essays</a><span class="sl">/</span></summary><ul><li><a href="../../../writing/essays/iem-signatures/index.html">iem-signatures</a></li><li><a href="../../../writing/essays/random-vs-secure/index.html">random-vs-secure</a></li><li><a href="../../../writing/essays/why-nixos/index.html">why-nixos</a></li></ul></details></li><li class="f"><details><summary><a href="../../../writing/tutorials/index.html">tutorials</a><span class="sl">/</span></summary><ul><li><a href="../../../writing/tutorials/regex/index.html">regex</a></li><li><a href="../../../writing/tutorials/openbsd/index.html">openbsd</a></li><li><a href="../../../writing/tutorials/fractals-in-gimp/index.html">fractals-in-gimp</a></li></ul></details></li><li><a href="../../../writing/fragments/index.html">fragments</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-library"><details><summary><a href="../../../library/index.html">library</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../../library/books/index.html">books</a><span class="sl">/</span></summary><ul><li><a href="../../../library/books/white-nights/index.html">white-nights</a></li><li><a href="../../../library/books/the-stranger/index.html">the-stranger</a></li><li><a href="../../../library/books/the-trial/index.html">the-trial</a></li><li><a href="../../../library/books/metamorphosis/index.html">metamorphosis</a></li><li><a href="../../../library/books/crime-and-punishment/index.html">crime-and-punishment</a></li><li><a href="../../../library/books/1984/index.html">1984</a></li><li><a href="../../../library/books/animal-farm/index.html">animal-farm</a></li></ul></details></li><li class="f"><details><summary><a href="../../../library/papers/index.html">papers</a><span class="sl">/</span></summary><ul><li><a href="../../../library/papers/tor/index.html">tor</a></li><li><a href="../../../library/papers/new-directions/index.html">new-directions</a></li></ul></details></li><li><a href="../../../library/reading-log/index.html">reading-log</a></li><li><a href="../../../library/bookmarks/index.html">bookmarks</a></li></ul></details></li>
+<li class="f folder-proj"><details><summary><a href="../../../proj/index.html">proj</a><span class="sl">/</span></summary><ul><li><a href="../../../proj/candyflip/index.html">candyflip</a></li><li><a href="../../../proj/oeel/index.html">oeel</a></li><li><a href="../../../proj/experiments/index.html">experiments</a><span class="sl">/</span></li><li><a href="../../../proj/graveyard/index.html">graveyard</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-log"><details><summary><a href="../../../log/index.html">log</a><span class="sl">/</span></summary><ul><li><a href="../../../log/news/index.html">news</a><span class="sl">/</span></li><li><a href="../../../log/changelog/index.html">changelog</a></li></ul></details></li>
+<li class="f folder-etc"><details><summary><a href="../../../etc/index.html">etc</a><span class="sl">/</span></summary><ul><li><a href="../../../etc/colophon/index.html">colophon</a></li><li><a href="../../../etc/mirrors/index.html">mirrors</a></li><li><a href="../../../etc/neighbours/index.html">neighbours</a></li><li><a href="../../../etc/sitemap/index.html">sitemap</a></li><li><a href="../../../etc/feed.xml">feed.xml</a></li></ul></details></li>
+</ul>
+</nav>
+<footer class="eof">
+<p>EOF</p>
+<p>[<a href="https://github.com/lot0x2c/lot0x2c.github.io/blob/main/notes/computer-systems/assembly/index.html">html</a>] [<a href="../../../etc/feed.xml">rss</a>] [<a href="http://x7j2xv6vreo66zj2vxlnz2akw4d2bojatkwkgtp2qf7m3euayinvmuvd.onion/">tor</a>] [<a href="https://github.com/lot0x2c/lot0x2c.github.io">source</a>]</p>
+</footer>
+<!-- /nav -->
+</body>
+</html>

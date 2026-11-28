@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-section="library">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tor: the second-generation onion router · lot0x2c</title>
+<link rel="stylesheet" href="../../../style.css?v=directory">
+<script src="../../../qc.js"></script>
+</head>
+<body>
+<main>
+<p class="back"><span class="host">lot0x2c</span>:<a href="../../../index.html">~</a>/<a href="../../index.html">library</a>/<a href="../index.html">papers</a>/<span class="cwd">tor</span><span class="host">$</span></p>
+<h1>tor: the second-generation onion router</h1>
+<p class="date"><a href="https://svn-archive.torproject.org/svn/projects/design-paper/tor-design.pdf">tor: the second-generation onion router</a>, dingledine, mathewson and syverson <span class="d">2004</span></p>
+<details open id="contents">
+<summary>contents</summary>
+<ol>
+<li><a href="#summary">summary</a></li>
+<li><a href="#thoughts">thoughts</a></li>
+</ol>
+</details>
+<details>
+<summary>summary</summary>
+<span id="summary"></span>
+<p>the paper describes tor, the second version of onion routing: a network that hides who is talking to whom, fast enough for things that need quick answers, like web browsing, ssh and chat. most of it is a list of what the first onion routing design got wrong and what tor does instead, followed by a long, honest list of attacks it does and doesn't stop.</p>
+<p><b>how a circuit works.</b> you run a small program, the onion proxy. it downloads a list of routers and builds a path through at least three of them, one hop at a time. it does a diffie-hellman handshake with the first router to get a shared key, then asks that router to extend the circuit to the second and does a new handshake with the second through the first, and so on. each router only knows the hop before it and the hop after it.</p>
+<p>data then moves in fixed 512-byte cells. your proxy wraps each cell in one layer of aes per hop, and each router peels off its own layer, like an onion. replies come back the other way, gaining a layer at each hop. many tcp connections share one circuit, and the proxy makes a fresh circuit about once a minute, so only a limited amount of what you do can be linked together at one exit.</p>
+<p><b>what changed from the first design.</b></p>
+<ul>
+<li><b>forward secrecy.</b> the old design sent one big onion encrypted to each router's long-term key, so someone who recorded the traffic could later force the routers to decrypt it. tor's hop-by-hop keys are thrown away when the circuit closes, so recorded traffic stays unreadable.</li>
+<li><b>socks instead of a proxy per protocol.</b> the old design needed a separate proxy for every application protocol, and most were never written. tor speaks socks, so most tcp programs work unchanged. stripping identifying details out of the traffic itself is left to tools like privoxy.</li>
+<li><b>leaky pipes.</b> traffic can leave from the middle of a circuit, not just the end.</li>
+<li><b>congestion control.</b> routers and proxies count cells and send "sendme" acknowledgements end to end, so a slow or hostile endpoint can't back up the whole network.</li>
+<li><b>directory servers.</b> instead of flooding network state between routers, a few trusted servers vote on which routers are good and sign the result. a router is listed if a majority agree, and new routers are approved by hand so nobody can add hundreds of fake ones.</li>
+<li><b>exit policies.</b> each router says which addresses and ports it's willing to connect to, so volunteers can run one without carrying every kind of traffic.</li>
+<li><b>integrity checking.</b> each end keeps a running sha-1 digest of the stream and puts 4 bytes of it in every cell, so a router in the middle can't quietly change data, for example turning an ftp <code>dir</code> into <code>rm *</code>.</li>
+<li><b>hidden services.</b> a server can publish a few introduction points. a client picks a rendezvous router, tells the server about it through an introduction point, and both connect to it, so neither learns the other's address.</li>
+<li><b>no mixing or padding.</b> left out on purpose, until someone shows a scheme that's affordable and actually helps against a realistic attacker.</li>
+</ul>
+<p><b>what it doesn't protect against.</b> tor assumes an attacker who can watch part of the network, run some routers, and change or delay traffic. it doesn't defend against one who can watch both ends of your connection: by matching the timing and volume going in with what comes out, they can confirm who you're talking to. the paper says plainly that tor doesn't solve this. if an attacker runs m of the n routers, they can do this to at most about (m/n)² of the traffic, the share of circuits where they happen to be both the first and the last hop. tor also doesn't hide that you're using tor.</p>
+<p><b>usability is security.</b> anonymity means hiding among other users, so a system that's hard to use has fewer people to hide among. the same goes for reputation: if the network gets known for abuse, fewer and less varied people use it, and everyone gets less anonymity. this is why the design keeps choosing simple and deployable over theoretically stronger.</p>
+<p><b>open problems.</b> how often to switch circuits, how long paths should be, whether padding can be made cheap enough, how to stop someone running many routers once approving them by hand stops scaling, and how to get past a few hundred routers when every router talks to every other and every client knows the whole network.</p>
+</details>
+<details>
+<summary>thoughts</summary>
+<span id="thoughts"></span>
+<p>not written yet.</p>
+</details>
+</main>
+<!-- nav -->
+<nav class="site">
+<p class="prompt"><a href="../../../index.html">lot0x2c:~$</a></p>
+<ul class="tree">
+<li class="f folder-home"><details><summary><a href="../../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../../../home/now/index.html">now</a></li><li><a href="../../../home/about/index.html">about</a></li><li><a href="../../../home/desk/index.html">desk</a></li><li><a href="../../../home/contact/index.html">contact</a></li></ul></details></li>
+<li class="f folder-notes"><details><summary><a href="../../../notes/index.html">notes</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../../notes/computer-systems/index.html">computer-systems</a><span class="sl">/</span></summary><ul><li><a href="../../../notes/computer-systems/number-representation/index.html">number-representation</a></li><li><a href="../../../notes/computer-systems/assembly/index.html">assembly</a></li><li><a href="../../../notes/computer-systems/memory-hierarchy/index.html">memory-hierarchy</a></li><li><a href="../../../notes/computer-systems/code-optimization/index.html">code-optimization</a></li></ul></details></li><li class="f"><details><summary><a href="../../../notes/mathematics/index.html">mathematics</a><span class="sl">/</span></summary><ul><li><a href="../../../notes/mathematics/graph-theory/index.html">graph-theory</a></li><li><a href="../../../notes/mathematics/real-analysis/index.html">real-analysis</a></li></ul></details></li><li class="f"><details><summary><a href="../../../notes/formal-methods/index.html">formal-methods</a><span class="sl">/</span></summary><ul><li><a href="../../../notes/formal-methods/proverif/index.html">proverif</a></li></ul></details></li></ul></details></li>
+<li class="f folder-writing"><details><summary><a href="../../../writing/index.html">writing</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../../writing/essays/index.html">essays</a><span class="sl">/</span></summary><ul><li><a href="../../../writing/essays/iem-signatures/index.html">iem-signatures</a></li><li><a href="../../../writing/essays/random-vs-secure/index.html">random-vs-secure</a></li><li><a href="../../../writing/essays/why-nixos/index.html">why-nixos</a></li></ul></details></li><li class="f"><details><summary><a href="../../../writing/tutorials/index.html">tutorials</a><span class="sl">/</span></summary><ul><li><a href="../../../writing/tutorials/regex/index.html">regex</a></li><li><a href="../../../writing/tutorials/openbsd/index.html">openbsd</a></li><li><a href="../../../writing/tutorials/fractals-in-gimp/index.html">fractals-in-gimp</a></li></ul></details></li><li><a href="../../../writing/fragments/index.html">fragments</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-library"><details open><summary><a href="../../index.html">library</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../books/index.html">books</a><span class="sl">/</span></summary><ul><li><a href="../../books/white-nights/index.html">white-nights</a></li><li><a href="../../books/the-stranger/index.html">the-stranger</a></li><li><a href="../../books/the-trial/index.html">the-trial</a></li><li><a href="../../books/metamorphosis/index.html">metamorphosis</a></li><li><a href="../../books/crime-and-punishment/index.html">crime-and-punishment</a></li><li><a href="../../books/1984/index.html">1984</a></li><li><a href="../../books/animal-farm/index.html">animal-farm</a></li></ul></details></li><li class="f"><details open><summary><a href="../index.html">papers</a><span class="sl">/</span></summary><ul><li><a href="index.html" aria-current="page">tor</a></li><li><a href="../new-directions/index.html">new-directions</a></li></ul></details></li><li><a href="../../reading-log/index.html">reading-log</a></li><li><a href="../../bookmarks/index.html">bookmarks</a></li></ul></details></li>
+<li class="f folder-proj"><details><summary><a href="../../../proj/index.html">proj</a><span class="sl">/</span></summary><ul><li><a href="../../../proj/candyflip/index.html">candyflip</a></li><li><a href="../../../proj/oeel/index.html">oeel</a></li><li><a href="../../../proj/experiments/index.html">experiments</a><span class="sl">/</span></li><li><a href="../../../proj/graveyard/index.html">graveyard</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-log"><details><summary><a href="../../../log/index.html">log</a><span class="sl">/</span></summary><ul><li><a href="../../../log/news/index.html">news</a><span class="sl">/</span></li><li><a href="../../../log/changelog/index.html">changelog</a></li></ul></details></li>
+<li class="f folder-etc"><details><summary><a href="../../../etc/index.html">etc</a><span class="sl">/</span></summary><ul><li><a href="../../../etc/colophon/index.html">colophon</a></li><li><a href="../../../etc/mirrors/index.html">mirrors</a></li><li><a href="../../../etc/neighbours/index.html">neighbours</a></li><li><a href="../../../etc/sitemap/index.html">sitemap</a></li><li><a href="../../../etc/feed.xml">feed.xml</a></li></ul></details></li>
+</ul>
+</nav>
+<footer class="eof">
+<p>EOF</p>
+<p>[<a href="https://github.com/lot0x2c/lot0x2c.github.io/blob/main/library/papers/tor/index.html">html</a>] [<a href="../../../etc/feed.xml">rss</a>] [<a href="http://x7j2xv6vreo66zj2vxlnz2akw4d2bojatkwkgtp2qf7m3euayinvmuvd.onion/">tor</a>] [<a href="https://github.com/lot0x2c/lot0x2c.github.io">source</a>]</p>
+</footer>
+<!-- /nav -->
+</body>
+</html>

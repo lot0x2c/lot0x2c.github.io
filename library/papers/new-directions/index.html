@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-section="library">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>new directions in cryptography · lot0x2c</title>
+<link rel="stylesheet" href="../../../style.css?v=directory">
+<script src="../../../qc.js"></script>
+</head>
+<body>
+<main>
+<p class="back"><span class="host">lot0x2c</span>:<a href="../../../index.html">~</a>/<a href="../../index.html">library</a>/<a href="../index.html">papers</a>/<span class="cwd">new-directions</span><span class="host">$</span></p>
+<h1>new directions in cryptography</h1>
+<p class="date"><a href="https://ee.stanford.edu/~hellman/publications/24.pdf">new directions in cryptography</a>, diffie and hellman <span class="d">1976</span></p>
+<details open id="contents">
+<summary>contents</summary>
+<ol>
+<li><a href="#summary">summary</a></li>
+<li><a href="#thoughts">thoughts</a></li>
+</ol>
+</details>
+<details>
+<summary>summary</summary>
+<span id="summary"></span>
+<p>it opens with "we stand today on the brink of a revolution in cryptography". until then, two people who wanted to talk privately needed the same secret key, sent ahead of time over something safe like a courier. that works for an army. it doesn't work for two businesses on a network who have never met. the paper proposes ways around that, a way to sign things digitally, and the idea that complexity theory might one day prove ciphers secure.</p>
+<p><b>the two problems.</b></p>
+<ul>
+<li><b>key distribution.</b> with n users there are (n²−n)/2 pairs who might want to talk privately, and arranging a key for every pair in advance isn't realistic.</li>
+<li><b>signatures.</b> a contract needs something anyone can check but only the signer could have made, not even the person receiving it. existing electronic authentication stopped outsiders from forging messages, but did nothing when the sender and receiver disagreed. their example is a stockbroker faking a client's orders, or a client denying an order that lost money.</li>
+</ul>
+<p><b>some definitions.</b> privacy stops people reading messages. authentication stops people injecting them. attacks are graded by what the attacker has: only ciphertext, some matching plaintext and ciphertext, or the power to get plaintext of their choice encrypted. a system is unconditionally secure if no amount of computing breaks it (the one-time pad, which needs a key as long as the message), and computationally secure if breaking it is possible but costs far too much. "computationally infeasible" means finite but impossibly large.</p>
+<p><b>public key cryptosystems.</b> split the key in two: an enciphering key e and a deciphering key d, where working out d from e is infeasible. you publish e in a directory, anyone can encrypt to you, and only you can decrypt. the directory has to be protected from tampering, but not from reading. they didn't have a working one yet. their toy example uses matrices, which is too weak because inverting a matrix only costs about n times more than using it. they also float the idea of a "one-way compiler" that turns a program into something nobody can read. they say the problem is still largely open.</p>
+<p><b>public key distribution.</b> this is the part now called diffie-hellman key exchange. everyone agrees on a large prime q and a number α. each user picks a secret x and publishes y = α<sup>x</sup> mod q. two users i and j can then both compute the same key, α<sup>x<sub>i</sub>x<sub>j</sub></sup> mod q: i raises j's public number to its own secret, and j does the opposite. someone listening only sees the public numbers. the best known way to get the key from them is to take a logarithm mod q, which costs about 2<sup>b/2</sup> operations for a b-bit q, while the users need at most 2b multiplications. for b = 200 that's 400 multiplications against about 10<sup>30</sup> operations. they admit they can't prove there's no shortcut, only that they can't see one.</p>
+<p><b>signatures and one-way functions.</b> a one-way function is easy to compute and infeasible to reverse. their first example is logins: store f(password) instead of the password, so someone who steals the password file still can't log in. with a public key system you get real signatures by running it backwards: sign by applying your secret d, and anyone checks by applying your public e. they also describe a one-time signature from leslie lamport built only from a one-way function.</p>
+<p><b>trap doors.</b> a public key system is really a trap-door one-way function: hard to reverse unless you know a secret. that same idea has a dark side. a trap-door cipher is one its designer can break after selling it to you, while it holds up against everyone else. they compare it to a combination lock, and say it should be remembered when accepting a cryptosystem from a possible opponent.</p>
+<p><b>complexity.</b> they explain p, np and np-complete problems, and point out that if encrypting is fast, breaking the system is at worst an np problem. but np-completeness only says a problem is hard in the worst case, and cryptography needs it to be hard in the typical case. they suggest the knapsack problem as a candidate one-way function.</p>
+<p><b>history.</b> they end by placing public keys in a long trend of needing less secrecy: first the whole method was secret, then only the key (kerckhoffs, 1881), then systems stopped needing old messages kept secret, and now not even the encrypting key is. they also note that new kinds of cipher have mostly come from amateurs, and hope more people join a field that a near-total government monopoly had kept them out of.</p>
+</details>
+<details>
+<summary>thoughts</summary>
+<span id="thoughts"></span>
+<p>not written yet.</p>
+</details>
+</main>
+<!-- nav -->
+<nav class="site">
+<p class="prompt"><a href="../../../index.html">lot0x2c:~$</a></p>
+<ul class="tree">
+<li class="f folder-home"><details><summary><a href="../../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../../../home/now/index.html">now</a></li><li><a href="../../../home/about/index.html">about</a></li><li><a href="../../../home/desk/index.html">desk</a></li><li><a href="../../../home/contact/index.html">contact</a></li></ul></details></li>
+<li class="f folder-notes"><details><summary><a href="../../../notes/index.html">notes</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../../notes/computer-systems/index.html">computer-systems</a><span class="sl">/</span></summary><ul><li><a href="../../../notes/computer-systems/number-representation/index.html">number-representation</a></li><li><a href="../../../notes/computer-systems/assembly/index.html">assembly</a></li><li><a href="../../../notes/computer-systems/memory-hierarchy/index.html">memory-hierarchy</a></li><li><a href="../../../notes/computer-systems/code-optimization/index.html">code-optimization</a></li></ul></details></li><li class="f"><details><summary><a href="../../../notes/mathematics/index.html">mathematics</a><span class="sl">/</span></summary><ul><li><a href="../../../notes/mathematics/graph-theory/index.html">graph-theory</a></li><li><a href="../../../notes/mathematics/real-analysis/index.html">real-analysis</a></li></ul></details></li><li class="f"><details><summary><a href="../../../notes/formal-methods/index.html">formal-methods</a><span class="sl">/</span></summary><ul><li><a href="../../../notes/formal-methods/proverif/index.html">proverif</a></li></ul></details></li></ul></details></li>
+<li class="f folder-writing"><details><summary><a href="../../../writing/index.html">writing</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../../writing/essays/index.html">essays</a><span class="sl">/</span></summary><ul><li><a href="../../../writing/essays/iem-signatures/index.html">iem-signatures</a></li><li><a href="../../../writing/essays/random-vs-secure/index.html">random-vs-secure</a></li><li><a href="../../../writing/essays/why-nixos/index.html">why-nixos</a></li></ul></details></li><li class="f"><details><summary><a href="../../../writing/tutorials/index.html">tutorials</a><span class="sl">/</span></summary><ul><li><a href="../../../writing/tutorials/regex/index.html">regex</a></li><li><a href="../../../writing/tutorials/openbsd/index.html">openbsd</a></li><li><a href="../../../writing/tutorials/fractals-in-gimp/index.html">fractals-in-gimp</a></li></ul></details></li><li><a href="../../../writing/fragments/index.html">fragments</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-library"><details open><summary><a href="../../index.html">library</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../books/index.html">books</a><span class="sl">/</span></summary><ul><li><a href="../../books/white-nights/index.html">white-nights</a></li><li><a href="../../books/the-stranger/index.html">the-stranger</a></li><li><a href="../../books/the-trial/index.html">the-trial</a></li><li><a href="../../books/metamorphosis/index.html">metamorphosis</a></li><li><a href="../../books/crime-and-punishment/index.html">crime-and-punishment</a></li><li><a href="../../books/1984/index.html">1984</a></li><li><a href="../../books/animal-farm/index.html">animal-farm</a></li></ul></details></li><li class="f"><details open><summary><a href="../index.html">papers</a><span class="sl">/</span></summary><ul><li><a href="../tor/index.html">tor</a></li><li><a href="index.html" aria-current="page">new-directions</a></li></ul></details></li><li><a href="../../reading-log/index.html">reading-log</a></li><li><a href="../../bookmarks/index.html">bookmarks</a></li></ul></details></li>
+<li class="f folder-proj"><details><summary><a href="../../../proj/index.html">proj</a><span class="sl">/</span></summary><ul><li><a href="../../../proj/candyflip/index.html">candyflip</a></li><li><a href="../../../proj/oeel/index.html">oeel</a></li><li><a href="../../../proj/experiments/index.html">experiments</a><span class="sl">/</span></li><li><a href="../../../proj/graveyard/index.html">graveyard</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-log"><details><summary><a href="../../../log/index.html">log</a><span class="sl">/</span></summary><ul><li><a href="../../../log/news/index.html">news</a><span class="sl">/</span></li><li><a href="../../../log/changelog/index.html">changelog</a></li></ul></details></li>
+<li class="f folder-etc"><details><summary><a href="../../../etc/index.html">etc</a><span class="sl">/</span></summary><ul><li><a href="../../../etc/colophon/index.html">colophon</a></li><li><a href="../../../etc/mirrors/index.html">mirrors</a></li><li><a href="../../../etc/neighbours/index.html">neighbours</a></li><li><a href="../../../etc/sitemap/index.html">sitemap</a></li><li><a href="../../../etc/feed.xml">feed.xml</a></li></ul></details></li>
+</ul>
+</nav>
+<footer class="eof">
+<p>EOF</p>
+<p>[<a href="https://github.com/lot0x2c/lot0x2c.github.io/blob/main/library/papers/new-directions/index.html">html</a>] [<a href="../../../etc/feed.xml">rss</a>] [<a href="http://x7j2xv6vreo66zj2vxlnz2akw4d2bojatkwkgtp2qf7m3euayinvmuvd.onion/">tor</a>] [<a href="https://github.com/lot0x2c/lot0x2c.github.io">source</a>]</p>
+</footer>
+<!-- /nav -->
+</body>
+</html>

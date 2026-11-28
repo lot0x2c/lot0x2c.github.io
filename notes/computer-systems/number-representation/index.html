@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-section="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>a computer does a different arithmetic, not a wrong one · lot0x2c</title>
+<link rel="stylesheet" href="../../../style.css?v=directory">
+<script src="../../../qc.js"></script>
+</head>
+<body>
+<main>
+<p class="back"><span class="host">lot0x2c</span>:<a href="../../../index.html">~</a>/<a href="../../index.html">notes</a>/<a href="../index.html">computer-systems</a>/<span class="cwd">number-representation</span><span class="host">$</span></p>
+<h1>a computer does a different arithmetic, not a wrong one</h1>
+<table class="meta">
+<tr><th>created</th><td>2026-11-27</td></tr>
+<tr><th>modified</th><td>2026-11-27</td></tr>
+<tr><th>status</th><td><span class="st st-wip">[wip]</span></td></tr>
+<tr><th>source</th><td>dive into systems ch. 4</td></tr>
+<tr><th>tags</th><td>integers, floating point</td></tr>
+</table>
+<p>A computer doesn't do arithmetic wrong. It does a different arithmetic, one
+with a fixed number of digits, and most "maths bugs" in programs are someone
+expecting the arithmetic they learned at school. This is my write-up of lecture 3 of
+computer systems (number representation, 13 Oct 2026), and of chapter 2 of
+<a href="https://diveintosystems.org/book/index.html">Dive Into Systems</a>.</p>
+<p>By "number" in this piece I mean a pattern of bits plus a rule for reading it.
+The same 8 bits can be 243 under one rule and -13 under another. The bits don't know
+which.</p>
+<details open id="contents">
+<summary>contents</summary>
+<ol>
+<li><a href="#three-programs-that-print-the-wrong-thing">Three programs that print the wrong thing</a></li>
+<li><a href="#bases-and-why-hex-exists">Bases, and why hex exists</a></li>
+<li><a href="#converting-by-hand">Converting by hand</a></li>
+<li><a href="#every-number-has-a-width">Every number has a width</a></li>
+<li><a href="#negative-numbers">Negative numbers</a></li>
+<li><a href="#fractions-and-why-0-1-is-a-lie">Fractions, and why 0.1 is a lie</a></li>
+<li><a href="#python-handles-all-this-for-me">"Python handles all this for me"</a></li>
+<li><a href="#floating-point">Floating point</a></li>
+<li><a href="#what-to-do-with-this">What to do with this</a></li>
+</ol>
+</details>
+<details>
+<summary>Three programs that print the wrong thing</summary>
+<span id="three-programs-that-print-the-wrong-thing"></span>
+<p>The lecture starts by asking you to guess what these print.</p>
+<pre>printf("%d\n", 500 * 400 * 300 * 200);
+printf("%f\n", (3.14 + 1e20) - 1e20);
+printf("%f\n", 3.14 + (1e20 - 1e20));</pre>
+<p>The product is 12,000,000,000. That doesn't fit in a 32-bit <code>int</code>, so on
+a typical machine the first line prints a negative number. By my arithmetic it's
+-884901888; I haven't run it, and C calls signed overflow undefined, so a compiler
+is allowed to print something else. The answer is negative because the true answer
+was too positive.</p>
+<p>The second and third lines are the same sum grouped two ways. One prints
+<code>0.000000</code>, the other <code>3.140000</code>. So addition on these numbers
+isn't associative: the grouping changes the result.</p>
+<p>The slides add that this kind of bug has destroyed a rocket (Ariane 5, 1996) and
+caused security holes. I'd put it more narrowly: the bug isn't in the arithmetic.
+It's in assuming the arithmetic is the school one.</p>
+</details>
+<details>
+<summary>Bases, and why hex exists</summary>
+<span id="bases-and-why-hex-exists"></span>
+<p>A base is how many symbols you have before you run out and need another digit.
+Decimal has ten, so the nth digit is worth 10<sup>n</sup>. Binary has two, worth
+2<sup>n</sup>. Hexadecimal has sixteen (0 to 9, then A to F), worth 16<sup>n</sup>.</p>
+<p>Hardware stores binary because a wire has two states it can tell apart reliably.
+Nobody wants to read binary, though, and hex is the fix. One hex digit is exactly four
+bits, so converting is a lookup, not a calculation:</p>
+<pre>binary  1111 0110 1010
+hex        F    6    A      = 0xF6A</pre>
+<p>That's the whole reason hex exists. It's binary with the spaces filled in. The
+table worth knowing by heart is 0 to 15:</p>
+<pre>dec bin  hex   dec bin  hex   dec bin  hex   dec bin  hex
+ 0  0000  0     4  0100  4     8  1000  8    12  1100  C
+ 1  0001  1     5  0101  5     9  1001  9    13  1101  D
+ 2  0010  2     6  0110  6    10  1010  A    14  1110  E
+ 3  0011  3     7  0111  7    11  1011  B    15  1111  F</pre>
+</details>
+<details>
+<summary>Converting by hand</summary>
+<span id="converting-by-hand"></span>
+<p><b>To decimal</b>, multiply each digit by its place value and add. These are the
+lecture's exercises, worked:</p>
+<pre>11001 (binary) = 16 + 8 + 1    = 25
+8F (hex)       = 8*16 + 15     = 143</pre>
+<p><b>From decimal</b>, divide by the base and keep the remainder, then repeat on the
+quotient until it's 0. Read the remainders from last to first. The remainder is the
+lowest digit because it's what's left after taking out every whole multiple of the
+base.</p>
+<pre>46 / 2 = 23 r 0
+23 / 2 = 11 r 1
+11 / 2 =  5 r 1
+ 5 / 2 =  2 r 1
+ 2 / 2 =  1 r 0
+ 1 / 2 =  0 r 1        read upward: 101110
+
+246 / 16 = 15 r 6
+ 15 / 16 =  0 r 15     read upward: F6</pre>
+</details>
+<details>
+<summary>Every number has a width</summary>
+<span id="every-number-has-a-width"></span>
+<p>A register holds a fixed number of bits, called the word size. With k bits you get
+2<sup>k</sup> patterns, and that's all you get. Sixteen unsigned bits hold
+2<sup>16</sup> = 65,536 values, 0 to 65,535.</p>
+<p>Add 1 to 65,535 and the carry runs off the left end. It doesn't stop and it doesn't
+warn you. The result is 0. That's overflow, and it's the first program from the top.
+Think of a car's odometer that has rolled past 99999: it isn't broken, it's showing
+you every digit it has.</p>
+</details>
+<details>
+<summary>Negative numbers</summary>
+<span id="negative-numbers"></span>
+<p>So how do you spend some of those 2<sup>k</sup> patterns on negatives?</p>
+<p><b>Signed magnitude</b> is the obvious answer. The top bit is the sign and the rest
+is the size, so <code>0 0101</code> is 5 and <code>1 0101</code> is -5. It reads
+easily and has two problems. There are two zeros, <code>0 0000</code> and
+<code>1 0000</code>. Worse, the circuit that adds positives doesn't add negatives
+correctly, so you'd need separate hardware for each. Two zeros is one more than
+arithmetic asked for.</p>
+<p>The lecture sets out what a better scheme must do:</p>
+<ul>
+<li>x + (-x) = 0</li>
+<li>the pattern for x + 1 is the pattern for x, plus 1, in plain binary</li>
+</ul>
+<p><b>Two's complement</b> meets both. To negate, flip every bit and add 1. The
+exercise was -13 in 8 bits:</p>
+<pre>13         0000 1101
+flip       1111 0010
+add 1      1111 0011     = -13  (0xF3)
+
+check:     0000 1101
+         + 1111 0011
+         = 1 0000 0000   the ninth bit falls off; 8 bits of 0 remain</pre>
+<p>The check is the reason it won. x plus -x overflows into a bit that doesn't exist,
+and what's left is exactly zero, using the same adder as everything else. Subtraction
+becomes "negate, then add". The top bit still tells you the sign. A k-bit value covers
+-2<sup>k-1</sup> to 2<sup>k-1</sup> - 1. That range isn't on the slides, but it
+follows from there being one zero.</p>
+</details>
+<details>
+<summary>Fractions, and why 0.1 is a lie</summary>
+<span id="fractions-and-why-0-1-is-a-lie"></span>
+<p>After the binary point the place values keep halving, 2<sup>-1</sup>,
+2<sup>-2</sup>, 2<sup>-3</sup>, the way decimal goes tenths, hundredths:</p>
+<pre>.101 (binary) = 1/2 + 0/4 + 1/8 = 0.625</pre>
+<p>Going the other way, multiply the fraction by 2. The integer part that falls out is
+the next bit. Keep the rest and repeat until it's 0 or you have enough bits:</p>
+<pre>0.625 * 2 = 1.25  -> 1
+0.25  * 2 = 0.5   -> 0
+0.5   * 2 = 1.0   -> 1    0 left, done: 0.625 = .101</pre>
+<p>Now do 0.1. It never reaches 0. It cycles forever: 0.000110011001100... So a
+finite register can't hold 0.1. It holds the nearest thing it can, and that's why
+Python prints <code>0.30000000000000004</code> for <code>0.1 + 0.2</code>.</p>
+</details>
+<details>
+<summary>"Python handles all this for me"</summary>
+<span id="python-handles-all-this-for-me"></span>
+<p>For integers, yes. For fractions, no.</p>
+<p>Python's <code>int</code> grows as large as it needs to, so it never overflows the
+way C's does. Its <code>float</code> is the same 64-bit format as C's
+<code>double</code>, so <code>0.1 + 0.2</code> comes out the same. The language only
+chose which half of the problem to solve for you.</p>
+</details>
+<details>
+<summary>Floating point</summary>
+<span id="floating-point"></span>
+<p>A fixed point wastes bits. With one bit before the point and one after you can
+write 4 numbers; with two after, 8. Precision near 0 costs range far from it.
+Floating point stores a sign, an exponent and a fraction, so the point moves to where
+the number is. IEEE 754 is the standard layout:</p>
+<pre>               sign   exponent   fraction
+single (32)     1        8          23
+double (64)     1        11         52</pre>
+<p>The slides stop at the layout and a puzzle: what is
+<code>1 10000011 01101000000000000000000</code>? The decoding rule isn't on them, so
+this is the standard one:</p>
+<pre>sign       1           negative
+exponent   10000011    131 - 127 (the bias) = 4
+fraction   01101...    1.01101 (the leading 1 is implied)
+                       = 1 + 1/4 + 1/8 + 1/32 = 1.40625
+
+value = -1.40625 * 2^4 = -22.5</pre>
+<p>There are a fixed number of fractions per exponent, so the gaps between
+representable numbers grow as the numbers grow. Near 1e20 the gap is far bigger than
+3.14. That's the second program: 3.14 lands in a gap and is rounded away, then
+subtracting 1e20 leaves nothing.</p>
+</details>
+<details>
+<summary>What to do with this</summary>
+<span id="what-to-do-with-this"></span>
+<ul>
+<li>Know your width. Before multiplying, ask whether the result fits.</li>
+<li>Negate in two's complement by flipping and adding 1. Read a top bit of 1 as negative.</li>
+<li>Read hex as binary four bits at a time.</li>
+<li>Don't compare floats with <code>==</code>. Compare their difference against a tolerance.</li>
+<li>Don't assume <code>(a + b) + c == a + (b + c)</code> for floats. Add small numbers together before adding them to large ones.</li>
+</ul>
+</details>
+</main>
+<!-- nav -->
+<nav class="site">
+<p class="prompt"><a href="../../../index.html">lot0x2c:~$</a></p>
+<ul class="tree">
+<li class="f folder-home"><details><summary><a href="../../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../../../home/now/index.html">now</a></li><li><a href="../../../home/about/index.html">about</a></li><li><a href="../../../home/desk/index.html">desk</a></li><li><a href="../../../home/contact/index.html">contact</a></li></ul></details></li>
+<li class="f folder-notes"><details open><summary><a href="../../index.html">notes</a><span class="sl">/</span></summary><ul><li class="f"><details open><summary><a href="../index.html">computer-systems</a><span class="sl">/</span></summary><ul><li><a href="index.html" aria-current="page">number-representation</a></li><li><a href="../assembly/index.html">assembly</a></li><li><a href="../memory-hierarchy/index.html">memory-hierarchy</a></li><li><a href="../code-optimization/index.html">code-optimization</a></li></ul></details></li><li class="f"><details><summary><a href="../../mathematics/index.html">mathematics</a><span class="sl">/</span></summary><ul><li><a href="../../mathematics/graph-theory/index.html">graph-theory</a></li><li><a href="../../mathematics/real-analysis/index.html">real-analysis</a></li></ul></details></li><li class="f"><details><summary><a href="../../formal-methods/index.html">formal-methods</a><span class="sl">/</span></summary><ul><li><a href="../../formal-methods/proverif/index.html">proverif</a></li></ul></details></li></ul></details></li>
+<li class="f folder-writing"><details><summary><a href="../../../writing/index.html">writing</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../../writing/essays/index.html">essays</a><span class="sl">/</span></summary><ul><li><a href="../../../writing/essays/iem-signatures/index.html">iem-signatures</a></li><li><a href="../../../writing/essays/random-vs-secure/index.html">random-vs-secure</a></li><li><a href="../../../writing/essays/why-nixos/index.html">why-nixos</a></li></ul></details></li><li class="f"><details><summary><a href="../../../writing/tutorials/index.html">tutorials</a><span class="sl">/</span></summary><ul><li><a href="../../../writing/tutorials/regex/index.html">regex</a></li><li><a href="../../../writing/tutorials/openbsd/index.html">openbsd</a></li><li><a href="../../../writing/tutorials/fractals-in-gimp/index.html">fractals-in-gimp</a></li></ul></details></li><li><a href="../../../writing/fragments/index.html">fragments</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-library"><details><summary><a href="../../../library/index.html">library</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../../library/books/index.html">books</a><span class="sl">/</span></summary><ul><li><a href="../../../library/books/white-nights/index.html">white-nights</a></li><li><a href="../../../library/books/the-stranger/index.html">the-stranger</a></li><li><a href="../../../library/books/the-trial/index.html">the-trial</a></li><li><a href="../../../library/books/metamorphosis/index.html">metamorphosis</a></li><li><a href="../../../library/books/crime-and-punishment/index.html">crime-and-punishment</a></li><li><a href="../../../library/books/1984/index.html">1984</a></li><li><a href="../../../library/books/animal-farm/index.html">animal-farm</a></li></ul></details></li><li class="f"><details><summary><a href="../../../library/papers/index.html">papers</a><span class="sl">/</span></summary><ul><li><a href="../../../library/papers/tor/index.html">tor</a></li><li><a href="../../../library/papers/new-directions/index.html">new-directions</a></li></ul></details></li><li><a href="../../../library/reading-log/index.html">reading-log</a></li><li><a href="../../../library/bookmarks/index.html">bookmarks</a></li></ul></details></li>
+<li class="f folder-proj"><details><summary><a href="../../../proj/index.html">proj</a><span class="sl">/</span></summary><ul><li><a href="../../../proj/candyflip/index.html">candyflip</a></li><li><a href="../../../proj/oeel/index.html">oeel</a></li><li><a href="../../../proj/experiments/index.html">experiments</a><span class="sl">/</span></li><li><a href="../../../proj/graveyard/index.html">graveyard</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-log"><details><summary><a href="../../../log/index.html">log</a><span class="sl">/</span></summary><ul><li><a href="../../../log/news/index.html">news</a><span class="sl">/</span></li><li><a href="../../../log/changelog/index.html">changelog</a></li></ul></details></li>
+<li class="f folder-etc"><details><summary><a href="../../../etc/index.html">etc</a><span class="sl">/</span></summary><ul><li><a href="../../../etc/colophon/index.html">colophon</a></li><li><a href="../../../etc/mirrors/index.html">mirrors</a></li><li><a href="../../../etc/neighbours/index.html">neighbours</a></li><li><a href="../../../etc/sitemap/index.html">sitemap</a></li><li><a href="../../../etc/feed.xml">feed.xml</a></li></ul></details></li>
+</ul>
+</nav>
+<footer class="eof">
+<p>EOF</p>
+<p>[<a href="https://github.com/lot0x2c/lot0x2c.github.io/blob/main/notes/computer-systems/number-representation/index.html">html</a>] [<a href="../../../etc/feed.xml">rss</a>] [<a href="http://x7j2xv6vreo66zj2vxlnz2akw4d2bojatkwkgtp2qf7m3euayinvmuvd.onion/">tor</a>] [<a href="https://github.com/lot0x2c/lot0x2c.github.io">source</a>]</p>
+</footer>
+<!-- /nav -->
+</body>
+</html>

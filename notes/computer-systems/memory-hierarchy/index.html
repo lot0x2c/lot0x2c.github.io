@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-section="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>memory is a stack of compromises · lot0x2c</title>
+<link rel="stylesheet" href="../../../style.css?v=directory">
+<script src="../../../qc.js"></script>
+</head>
+<body>
+<main>
+<p class="back"><span class="host">lot0x2c</span>:<a href="../../../index.html">~</a>/<a href="../../index.html">notes</a>/<a href="../index.html">computer-systems</a>/<span class="cwd">memory-hierarchy</span><span class="host">$</span></p>
+<h1>memory is a stack of compromises</h1>
+<table class="meta">
+<tr><th>created</th><td>2026-11-27</td></tr>
+<tr><th>modified</th><td>2026-11-27</td></tr>
+<tr><th>status</th><td><span class="st st-wip">[wip]</span></td></tr>
+<tr><th>source</th><td>dive into systems ch. 11</td></tr>
+<tr><th>related</th><td><a href="../code-optimization/index.html">code-optimization</a></td></tr>
+<tr><th>tags</th><td>memory, storage</td></tr>
+</table>
+<p>Memory can't be big, fast and cheap at the same time, so a computer uses several
+kinds and keeps the data it's using in the small fast ones. A program that works with
+that arrangement runs faster than one that doesn't, with no change to its algorithm.
+This is my write-up of lecture 5 of computer systems (memory hierarchy, 20 Oct 2026),
+which follows chapter 11 of
+<a href="https://diveintosystems.org/book/index.html">Dive Into Systems</a>.</p>
+<p>By "memory" I mean anywhere a program's data can be, from a register to a disk. The
+<b>hierarchy</b> is those places ordered by how far they are from the CPU.</p>
+<details open id="contents">
+<summary>contents</summary>
+<ol>
+<li><a href="#two-loops-same-work">Two loops, same work</a></li>
+<li><a href="#what-you-were-promised-and-what-you-get">What you were promised and what you get</a></li>
+<li><a href="#counting-in-cycles">Counting in cycles</a></li>
+<li><a href="#three-numbers-for-any-memory">Three numbers for any memory</a></li>
+<li><a href="#primary-storage-sram-and-dram">Primary storage: SRAM and DRAM</a></li>
+<li><a href="#secondary-storage-disks">Secondary storage: disks</a></li>
+<li><a href="#ssds">SSDs</a></li>
+<li><a href="#just-buy-more-ram">"Just buy more RAM"</a></li>
+<li><a href="#what-to-do-with-this">What to do with this</a></li>
+</ol>
+</details>
+<details>
+<summary>Two loops, same work</summary>
+<span id="two-loops-same-work"></span>
+<pre>void copyij(int src[2048][2048], int dst[2048][2048]) {
+    for (int i = 0; i &lt; 2048; i++)
+        for (int j = 0; j &lt; 2048; j++)
+            dst[i][j] = src[i][j];
+}
+
+void copyji(int src[2048][2048], int dst[2048][2048]) {
+    for (int j = 0; j &lt; 2048; j++)
+        for (int i = 0; i &lt; 2048; i++)
+            dst[i][j] = src[i][j];
+}</pre>
+<p>These copy the same 4 million ints and give the same result. The only difference
+is the loop order, and they don't run at the same speed. The lecture doesn't give
+numbers here, and I haven't timed them. The second one is slower because it ignores
+how memory is built, which is what the rest of this piece is about. The fix is in my
+<a href="../code-optimization/index.html#loop-interchange">code optimization</a>
+write-up.</p>
+</details>
+<details>
+<summary>What you were promised and what you get</summary>
+<span id="what-you-were-promised-and-what-you-get"></span>
+<p>The C model of memory is one long array of bytes: as much as you want, all equally
+fast, every address next to the one before it. The real thing:</p>
+<pre>what C suggests            what's there
+---------------            ------------
+unlimited capacity         limited
+fast                       capacity traded against speed
+one flat array             speed traded against cost</pre>
+<p>Hardware can make the flat array look true, but only if you mostly touch memory
+that's near what you just touched.</p>
+<pre>               registers        tiny, about a cycle away
+              ----------
+              L1 cache
+             ------------
+              L2 cache            each step down: bigger,
+           ---------------        cheaper per byte, slower
+            main memory (DRAM)
+         ---------------------
+          disk / SSD (secondary storage)
+       ---------------------------</pre>
+</details>
+<details>
+<summary>Counting in cycles</summary>
+<span id="counting-in-cycles"></span>
+<p>The CPU runs on a clock: an oscillator ticking at a fixed rate, with work starting
+and finishing on the ticks. So latency is easiest to compare in cycles. Here's the
+lecture's exercise, a 4 GHz processor, with my answers:</p>
+<pre>one cycle = 1 / (4 * 10^9) s = 0.25 ns
+
+storage        cycles    time
+register          1      0.25 ns
+L1 cache          4      1 ns
+L2 cache         12      3 ns
+DRAM            200      50 ns
+
+DRAM / L1 = 200 / 4 = 50 times slower</pre>
+<p>Fifty times. If a loop fetches each value from DRAM when it could have come from
+L1, the loop spends nearly all its time waiting. The CPU is fast at everything except
+getting things.</p>
+</details>
+<details>
+<summary>Three numbers for any memory</summary>
+<span id="three-numbers-for-any-memory"></span>
+<ul>
+<li><b>Capacity</b>: how much it holds, in bytes. KB and KiB aren't the same thing:
+a kilobyte is 1000 bytes, a kibibyte 1024. Same for MB/MiB, GB/GiB, TB/TiB. Drive
+makers use the first and operating systems often show the second, so your new disk
+looks smaller than the box says.</li>
+<li><b>Latency</b>: how long one fetch takes, in ns, ms or cycles.</li>
+<li><b>Throughput</b> (or transfer rate): how many bytes move per second once data is
+flowing.</li>
+</ul>
+<p>Latency and throughput are different measures. Think of a lorry of hard drives on
+the motorway: terrible latency, enormous throughput.</p>
+<p>Why do devices differ? The lecture gives two reasons. The first is <b>distance</b>
+from the ALU: signals take time to travel, and every controller in the way adds
+processing time. The second is <b>technology</b>: a simple circuit is quicker than a
+complex one, and anything with spinning parts is slower than anything without.</p>
+</details>
+<details>
+<summary>Primary storage: SRAM and DRAM</summary>
+<span id="primary-storage-sram-and-dram"></span>
+<p>Primary storage is memory the CPU addresses directly. Its building block is a
+<b>latch</b>, a small circuit that holds one bit for as long as it has power. The
+lecture shows an RS latch and a gated D latch. Put 32 of those side by side and you
+have a 32-bit register.</p>
+<p>"Random access" means the access time doesn't depend on which address you ask
+for. RAM comes in two kinds:</p>
+<ul>
+<li><b>SRAM</b> (static) is built from latch-like circuits. It's the fastest kind,
+and it's used for registers and caches. It's also expensive to build and to
+power.</li>
+<li><b>DRAM</b> (dynamic) stores each bit as charge in a capacitor, with one transistor
+to reach it. The charge leaks away, so every cell has to be refreshed periodically.
+DRAM forgets, so the hardware spends its time reminding it.</li>
+</ul>
+<pre>                       SRAM            DRAM
+transistors per bit    4 or 6          1
+access time            1x              10x
+needs refresh?         no              yes
+cost                   100x            1x
+used for               caches          main memory, frame buffers</pre>
+<p>That table is the hierarchy in miniature. SRAM is fast because each bit gets
+several transistors. Spending six transistors per bit costs a lot of money, so you get
+a little SRAM and a lot of DRAM.</p>
+</details>
+<details>
+<summary>Secondary storage: disks</summary>
+<span id="secondary-storage-disks"></span>
+<p>Secondary storage keeps data when the power is off. The old kind is the hard
+disk.</p>
+<pre>         spindle
+            |
+   ======== + ========   platter (one or more on the spindle;
+   ======== + ========    each side is a surface)
+            |
+   track:    one ring on a surface
+   cylinder: the same track on every surface
+   sector:   a numbered piece of a track
+   head:     on an arm, one per surface, moves in and out</pre>
+<p>A motor spins the platters at a fixed rate, counted in RPM. The OS sees the disk as
+one long list of sectors, and the disk's own controller maps those to physical places.
+The OS doesn't need to know that mapping.</p>
+<p>To read a sector, three things happen in order:</p>
+<pre>time = seek       move the arm to the right track
+     + rotation   wait for the sector to come round under the head
+     + transfer   read it as it passes</pre>
+<p>The first two are mechanical, and they're why disks are slow. Most of reading a
+disk is waiting for the disk.</p>
+</details>
+<details>
+<summary>SSDs</summary>
+<span id="ssds"></span>
+<p>An SSD has no moving parts. Data lives in flash, organised in pages, with 32 to 128
+pages per block. You read and write whole pages, but a page can only be written after
+its whole block has been erased. A block wears out after about 100,000 writes.</p>
+<p>(The slides give the page size as "512 KB to 4 KB", which is backwards as a range.
+I think it means 512 bytes to 4 KB, the usual figure, but I haven't checked the
+source.)</p>
+<ul>
+<li>for: no moving parts, so it's faster, uses less power and survives being dropped</li>
+<li>against: it wears out, and it costs more per byte</li>
+</ul>
+</details>
+<details>
+<summary>"Just buy more RAM"</summary>
+<span id="just-buy-more-ram"></span>
+<p>That fixes capacity. It doesn't fix latency.</p>
+<p>If your program swaps to disk, more RAM really is the answer, so do it. But
+<code>copyji</code> above fits in memory either way. It's slow because of the 50x gap
+between DRAM and cache, and more DRAM leaves that gap exactly where it was.</p>
+</details>
+<details>
+<summary>What to do with this</summary>
+<span id="what-to-do-with-this"></span>
+<ul>
+<li>Touch memory in the order it's laid out. For C arrays that means the last index in the inner loop.</li>
+<li>Reuse data while it's still close, rather than coming back to it later.</li>
+<li>When something is slow, ask which level of the hierarchy it's waiting on before you ask how many instructions it runs.</li>
+</ul>
+</details>
+</main>
+<!-- nav -->
+<nav class="site">
+<p class="prompt"><a href="../../../index.html">lot0x2c:~$</a></p>
+<ul class="tree">
+<li class="f folder-home"><details><summary><a href="../../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../../../home/now/index.html">now</a></li><li><a href="../../../home/about/index.html">about</a></li><li><a href="../../../home/desk/index.html">desk</a></li><li><a href="../../../home/contact/index.html">contact</a></li></ul></details></li>
+<li class="f folder-notes"><details open><summary><a href="../../index.html">notes</a><span class="sl">/</span></summary><ul><li class="f"><details open><summary><a href="../index.html">computer-systems</a><span class="sl">/</span></summary><ul><li><a href="../number-representation/index.html">number-representation</a></li><li><a href="../assembly/index.html">assembly</a></li><li><a href="index.html" aria-current="page">memory-hierarchy</a></li><li><a href="../code-optimization/index.html">code-optimization</a></li></ul></details></li><li class="f"><details><summary><a href="../../mathematics/index.html">mathematics</a><span class="sl">/</span></summary><ul><li><a href="../../mathematics/graph-theory/index.html">graph-theory</a></li><li><a href="../../mathematics/real-analysis/index.html">real-analysis</a></li></ul></details></li><li class="f"><details><summary><a href="../../formal-methods/index.html">formal-methods</a><span class="sl">/</span></summary><ul><li><a href="../../formal-methods/proverif/index.html">proverif</a></li></ul></details></li></ul></details></li>
+<li class="f folder-writing"><details><summary><a href="../../../writing/index.html">writing</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../../writing/essays/index.html">essays</a><span class="sl">/</span></summary><ul><li><a href="../../../writing/essays/iem-signatures/index.html">iem-signatures</a></li><li><a href="../../../writing/essays/random-vs-secure/index.html">random-vs-secure</a></li><li><a href="../../../writing/essays/why-nixos/index.html">why-nixos</a></li></ul></details></li><li class="f"><details><summary><a href="../../../writing/tutorials/index.html">tutorials</a><span class="sl">/</span></summary><ul><li><a href="../../../writing/tutorials/regex/index.html">regex</a></li><li><a href="../../../writing/tutorials/openbsd/index.html">openbsd</a></li><li><a href="../../../writing/tutorials/fractals-in-gimp/index.html">fractals-in-gimp</a></li></ul></details></li><li><a href="../../../writing/fragments/index.html">fragments</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-library"><details><summary><a href="../../../library/index.html">library</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../../library/books/index.html">books</a><span class="sl">/</span></summary><ul><li><a href="../../../library/books/white-nights/index.html">white-nights</a></li><li><a href="../../../library/books/the-stranger/index.html">the-stranger</a></li><li><a href="../../../library/books/the-trial/index.html">the-trial</a></li><li><a href="../../../library/books/metamorphosis/index.html">metamorphosis</a></li><li><a href="../../../library/books/crime-and-punishment/index.html">crime-and-punishment</a></li><li><a href="../../../library/books/1984/index.html">1984</a></li><li><a href="../../../library/books/animal-farm/index.html">animal-farm</a></li></ul></details></li><li class="f"><details><summary><a href="../../../library/papers/index.html">papers</a><span class="sl">/</span></summary><ul><li><a href="../../../library/papers/tor/index.html">tor</a></li><li><a href="../../../library/papers/new-directions/index.html">new-directions</a></li></ul></details></li><li><a href="../../../library/reading-log/index.html">reading-log</a></li><li><a href="../../../library/bookmarks/index.html">bookmarks</a></li></ul></details></li>
+<li class="f folder-proj"><details><summary><a href="../../../proj/index.html">proj</a><span class="sl">/</span></summary><ul><li><a href="../../../proj/candyflip/index.html">candyflip</a></li><li><a href="../../../proj/oeel/index.html">oeel</a></li><li><a href="../../../proj/experiments/index.html">experiments</a><span class="sl">/</span></li><li><a href="../../../proj/graveyard/index.html">graveyard</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-log"><details><summary><a href="../../../log/index.html">log</a><span class="sl">/</span></summary><ul><li><a href="../../../log/news/index.html">news</a><span class="sl">/</span></li><li><a href="../../../log/changelog/index.html">changelog</a></li></ul></details></li>
+<li class="f folder-etc"><details><summary><a href="../../../etc/index.html">etc</a><span class="sl">/</span></summary><ul><li><a href="../../../etc/colophon/index.html">colophon</a></li><li><a href="../../../etc/mirrors/index.html">mirrors</a></li><li><a href="../../../etc/neighbours/index.html">neighbours</a></li><li><a href="../../../etc/sitemap/index.html">sitemap</a></li><li><a href="../../../etc/feed.xml">feed.xml</a></li></ul></details></li>
+</ul>
+</nav>
+<footer class="eof">
+<p>EOF</p>
+<p>[<a href="https://github.com/lot0x2c/lot0x2c.github.io/blob/main/notes/computer-systems/memory-hierarchy/index.html">html</a>] [<a href="../../../etc/feed.xml">rss</a>] [<a href="http://x7j2xv6vreo66zj2vxlnz2akw4d2bojatkwkgtp2qf7m3euayinvmuvd.onion/">tor</a>] [<a href="https://github.com/lot0x2c/lot0x2c.github.io">source</a>]</p>
+</footer>
+<!-- /nav -->
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-section="desk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>desk · lot0x2c</title>
+<link rel="stylesheet" href="../../style.css?v=directory">
+<script src="../../qc.js"></script>
+</head>
+<body>
+<main>
+<p class="back"><span class="host">lot0x2c</span>:<a href="../../index.html">~</a>/<a href="../../index.html">home</a>/<span class="cwd">desk</span><span class="host">$</span></p>
+<h1>desk</h1>
+<p>what i use and what for. both laptops and the phone run an operating system i chose. the laptop's config files are linked below.</p>
+<div class="bench">
+<figure class="desk"><a href="../../desk.jpg"><img src="../../desk.jpg" alt="me at my desk, typing on a mechanical keyboard, with emacs open on the left monitor" width="1200" height="900"></a></figure>
+<details open id="contents">
+<summary>contents</summary>
+<ol>
+<li><a href="#laptop">laptop</a></li>
+<li><a href="#server">server</a></li>
+<li><a href="#keyboard">keyboard and mouse</a></li>
+<li><a href="#audio">audio</a></li>
+<li><a href="#phone">phone</a></li>
+<li><a href="#reading">reading, notes, watching</a></li>
+<li><a href="#watches">watches</a></li>
+<li><a href="#misc">misc</a></li>
+</ol>
+</details>
+</div>
+
+<details id="laptop">
+<summary>laptop</summary>
+<div class="gear">
+<figure class="swap" tabindex="0"><img src="img/e14-closed.jpg" alt="the thinkpad e14 with its lid closed, covered in stickers" width="686" height="612"><img src="img/e14-open.jpg" alt="the thinkpad e14 open, with emacs on the screen" width="707" height="599"></figure>
+<p><b>thinkpad e14 gen 7.</b> my main machine. it runs <a href="../../writing/essays/why-nixos/index.html">nixos</a>, so the whole system is set up from a few text files. if a change breaks something, i boot the previous version from the boot menu. old versions are kept for thirty days.</p>
+<table class="meta">
+<tr><th>os</th><td>nixos 26.05, x86_64</td></tr>
+<tr><th>cpu</th><td>intel core ultra 7 255h, 16 cores</td></tr>
+<tr><th>clock</th><td>2.0 ghz, 5.1 ghz boost</td></tr>
+<tr><th>gpu</th><td>intel graphics, arrow lake</td></tr>
+<tr><th>ram</th><td>16 gb</td></tr>
+<tr><th>storage</th><td>1 tb ssd, two 512 gb nvme drives</td></tr>
+<tr><th>display</th><td>14", 1920x1200</td></tr>
+</table>
+<p>the desktop is sway with waybar. rofi starts programs and copyq keeps clipboard history.</p>
+</div>
+<div class="gear l">
+<figure><a href="img/emacs.png"><img src="img/emacs.png" alt="doom emacs on its splash screen, with oeel's file tree open on ~/org in a side window" width="1920" height="1200"></a></figure>
+<p><b>doom emacs.</b> i use emacs for almost everything: files, pdfs, org notes, proverif models and code.</p>
+<p>i use vim keybindings almost everywhere, so doom runs with evil mode.</p>
+<p>i wrote two packages for it: <a href="../../proj/oeel/index.html">oeel</a>, a file tree in a side window that you edit like text, and <a href="../../proj/candyflip/index.html">candyflip</a>, a pink and teal theme with light and dark versions.</p>
+</div>
+<p><b>rice.</b> screenshots of the desktop:</p>
+<div class="shots">
+<a href="img/rice-1.jpg"><img src="img/rice-1.jpg" alt="sway with seven tiled terminals over a wallpaper of a giant figure standing on a green hill" width="1920" height="1200"></a>
+<a href="img/rice-2.png"><img src="img/rice-2.png" alt="sway with thunar open on ~/org, a terminal with an orange crt look showing a file tree, and a monero wallet" width="1920" height="1200"></a>
+<a href="img/rice-3.svg"><img src="img/rice-3.svg" alt="placeholder for a desktop screenshot" width="320" height="200"></a>
+</div>
+<p>config files: <a href="https://github.com/lot0x2c/.dotfiles">lot0x2c/.dotfiles</a>. nixos, sway, waybar, rofi, doom emacs and the rest.</p>
+</details>
+
+<details id="server">
+<summary>server</summary>
+<div class="gear">
+<figure class="swap" tabindex="0" style="--ar:2/3"><img src="img/server-open.jpg" alt="the server open, showing fastfetch on openbsd" width="722" height="1086"><img src="img/server-closed.jpg" alt="the server with its lid closed" width="720" height="1086"></figure>
+<p><b>thinkpad t480.</b> my server. it runs <a href="../../writing/tutorials/openbsd/index.html">openbsd</a> and hosts this site's onion mirror, my git repos, and files and backups for my other machines. the only desktop on it is cwm and xterm.</p>
+<table class="meta">
+<tr><th>os</th><td>openbsd 8.0, amd64</td></tr>
+<tr><th>cpu</th><td>intel core i5-7200u, 2 cores</td></tr>
+<tr><th>clock</th><td>2.5 ghz, 3.1 ghz boost</td></tr>
+<tr><th>gpu</th><td>intel hd graphics 620</td></tr>
+<tr><th>ram</th><td>8 gb</td></tr>
+<tr><th>display</th><td>14", 1920x1080</td></tr>
+</table>
+<p>it's the only machine here that can be reached from outside, so i hardened it: anything it doesn't need is closed or turned off.</p>
+<ul>
+<li><b>firewall:</b> pf blocks every incoming connection except what the server needs. the onion mirror needs no open port, because tor connects outward.</li>
+<li><b>ssh:</b> keys only, no root login, and more restricted than the default. addresses that connect too fast get blocked by a pf table.</li>
+<li><b>services:</b> daemons the server doesn't use are disabled with <code>rcctl disable</code>.</li>
+<li><b>root:</b> doas only allows what needs root. the securelevel is raised to 2, so even root can't change the firewall rules or write to raw disks without a reboot.</li>
+<li><b>disk:</b> full-disk encryption. it protects the data while the machine is off, not while it's running.</li>
+<li><b>updates:</b> <code>syspatch</code> and <code>pkg_add -u</code>, run regularly.</li>
+</ul>
+</div>
+</details>
+
+<details id="keyboard">
+<summary>keyboard and mouse</summary>
+<div class="gear l">
+<figure><a href="img/k2-g304.svg"><img src="img/k2-g304.svg" alt="keychron k2 and logitech g304" width="400" height="300"></a></figure>
+<p><b>keychron k2 and logitech g304.</b> a compact mechanical keyboard and a wireless mouse. the k2 is hot-swappable, so the switches pull out and change without soldering, and mine has blue switches, the clicky kind. on the laptop, keyd turns caps lock into escape when tapped and control when held, which suits both vim keys and emacs. it works in the tty too.</p>
+</div>
+</details>
+
+<details id="audio">
+<summary>audio</summary>
+<div class="gear">
+<figure><a href="img/iems.svg"><img src="img/iems.svg" alt="truthear hexa, truthear gate and moondrop chu 2" width="400" height="300"></a></figure>
+<p><b>truthear hexa, truthear gate, moondrop chu 2.</b> my iems, earphones that seal in the ear. the chu 2 is the dsp version: its usb-c cable has a chip that tunes the sound in software. i wrote about <a href="../../writing/essays/iem-signatures/index.html">iem sound signatures</a>.</p>
+<p>i broke one hexa, so the dsp cable now has a hexa on the right and a chu 2 on the left.</p>
+</div>
+<p><b>bose soundlink.</b> a bluetooth speaker. on nixos it needed <a href="https://github.com/lot0x2c/.dotfiles/blob/5e777173eb80d223c25f4f38beae6a7e5fa98f69/nixos/modules/desktop.nix#L64">one bluetooth setting</a> before it would play.</p>
+</details>
+
+<details id="phone">
+<summary>phone</summary>
+<div class="gear">
+<p><b>pixel 8.</b> grapheneos, degoogled. there's no google play on it at all, not even the sandboxed version grapheneos offers, so everything google would normally provide is replaced:</p>
+<ul>
+<li><b>apps:</b> f-droid and accrescent. for apps that are only on the play store, aurora store, which downloads them without a google account.</li>
+<li><b>browser:</b> vanadium, grapheneos's own hardened chromium.</li>
+<li><b>keyboard:</b> heliboard. open source, no internet access, and more settings than any keyboard i've used. i love it.</li>
+<li><b>email, search, video:</b> proton mail, duckduckgo, and noutube for youtube.</li>
+<li><b>messaging:</b> signal, simplex and session.</li>
+<li><b>network:</b> proton vpn, or tor through orbot.</li>
+<li><b>profiles:</b> a separate user profile keeps some apps apart from the rest.</li>
+</ul>
+</div>
+</details>
+
+<details id="reading">
+<summary>reading, notes, watching</summary>
+<div class="gear">
+<figure><a href="img/reading.svg"><img src="img/reading.svg" alt="kindle paperwhite 7, ipad mini and remarkable" width="400" height="300"></a></figure>
+<p><b>kindle paperwhite 7.</b> i'm trying to install a different os on it, but the micro usb port is broken, and that's the usual way to do it. i manage the ebooks with calibre.</p>
+<p><b>ipad mini.</b> for reading and watching.</p>
+<p><b>remarkable pro 2.</b> for handwritten notes. no apps, no notifications.</p>
+</div>
+</details>
+
+<details id="watches">
+<summary>watches</summary>
+<div class="gear l">
+<figure><a href="img/watches.svg"><img src="img/watches.svg" alt="casio g-shock dw-5600 and casio lf-20w-8a" width="400" height="300"></a></figure>
+<p><b>casio g-shock dw-5600.</b> i wear it because it looks gamer-ish. it has a crosshair in the middle and an iridescent finish that shifts between purple and teal-green, my two favourite colours.</p>
+<p><b>casio lf-20w-8a.</b> i love casio, and i have a few more that i'll add here.</p>
+</div>
+</details>
+
+<details id="misc">
+<summary>misc</summary>
+<ul class="posts">
+<li><b>lg monitor, 24 inch, 2k.</b> more on it later.</li>
+<li><b>logitech g102.</b> a wired mouse. i like it for the rgb.</li>
+<li><b>samsung t8, 1 tb.</b> a portable ssd: a small metal rectangle with a terabyte in it. it costs about ₹24,000 now. i bought it four years ago for a lot less, and i'm proud of that.</li>
+<li><b>sandisk pen drives.</b> a few of them.</li>
+<li><b>lamy pen.</b> for writing on the remarkable.</li>
+</ul>
+</details>
+
+<footer>
+<p class="credit">desk photo: taken by my roommate, ickkick.</p>
+</footer>
+</main>
+<!-- nav -->
+<nav class="site">
+<p class="prompt"><a href="../../index.html">lot0x2c:~$</a></p>
+<ul class="tree">
+<li class="f folder-home"><details open><summary><a href="../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../now/index.html">now</a></li><li><a href="../about/index.html">about</a></li><li><a href="index.html" aria-current="page">desk</a></li><li><a href="../contact/index.html">contact</a></li></ul></details></li>
+<li class="f folder-notes"><details><summary><a href="../../notes/index.html">notes</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../notes/computer-systems/index.html">computer-systems</a><span class="sl">/</span></summary><ul><li><a href="../../notes/computer-systems/number-representation/index.html">number-representation</a></li><li><a href="../../notes/computer-systems/assembly/index.html">assembly</a></li><li><a href="../../notes/computer-systems/memory-hierarchy/index.html">memory-hierarchy</a></li><li><a href="../../notes/computer-systems/code-optimization/index.html">code-optimization</a></li></ul></details></li><li class="f"><details><summary><a href="../../notes/mathematics/index.html">mathematics</a><span class="sl">/</span></summary><ul><li><a href="../../notes/mathematics/graph-theory/index.html">graph-theory</a></li><li><a href="../../notes/mathematics/real-analysis/index.html">real-analysis</a></li></ul></details></li><li class="f"><details><summary><a href="../../notes/formal-methods/index.html">formal-methods</a><span class="sl">/</span></summary><ul><li><a href="../../notes/formal-methods/proverif/index.html">proverif</a></li></ul></details></li></ul></details></li>
+<li class="f folder-writing"><details><summary><a href="../../writing/index.html">writing</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../writing/essays/index.html">essays</a><span class="sl">/</span></summary><ul><li><a href="../../writing/essays/iem-signatures/index.html">iem-signatures</a></li><li><a href="../../writing/essays/random-vs-secure/index.html">random-vs-secure</a></li><li><a href="../../writing/essays/why-nixos/index.html">why-nixos</a></li></ul></details></li><li class="f"><details><summary><a href="../../writing/tutorials/index.html">tutorials</a><span class="sl">/</span></summary><ul><li><a href="../../writing/tutorials/regex/index.html">regex</a></li><li><a href="../../writing/tutorials/openbsd/index.html">openbsd</a></li><li><a href="../../writing/tutorials/fractals-in-gimp/index.html">fractals-in-gimp</a></li></ul></details></li><li><a href="../../writing/fragments/index.html">fragments</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-library"><details><summary><a href="../../library/index.html">library</a><span class="sl">/</span></summary><ul><li class="f"><details><summary><a href="../../library/books/index.html">books</a><span class="sl">/</span></summary><ul><li><a href="../../library/books/white-nights/index.html">white-nights</a></li><li><a href="../../library/books/the-stranger/index.html">the-stranger</a></li><li><a href="../../library/books/the-trial/index.html">the-trial</a></li><li><a href="../../library/books/metamorphosis/index.html">metamorphosis</a></li><li><a href="../../library/books/crime-and-punishment/index.html">crime-and-punishment</a></li><li><a href="../../library/books/1984/index.html">1984</a></li><li><a href="../../library/books/animal-farm/index.html">animal-farm</a></li></ul></details></li><li class="f"><details><summary><a href="../../library/papers/index.html">papers</a><span class="sl">/</span></summary><ul><li><a href="../../library/papers/tor/index.html">tor</a></li><li><a href="../../library/papers/new-directions/index.html">new-directions</a></li></ul></details></li><li><a href="../../library/reading-log/index.html">reading-log</a></li><li><a href="../../library/bookmarks/index.html">bookmarks</a></li></ul></details></li>
+<li class="f folder-proj"><details><summary><a href="../../proj/index.html">proj</a><span class="sl">/</span></summary><ul><li><a href="../../proj/candyflip/index.html">candyflip</a></li><li><a href="../../proj/oeel/index.html">oeel</a></li><li><a href="../../proj/experiments/index.html">experiments</a><span class="sl">/</span></li><li><a href="../../proj/graveyard/index.html">graveyard</a><span class="sl">/</span></li></ul></details></li>
+<li class="f folder-log"><details><summary><a href="../../log/index.html">log</a><span class="sl">/</span></summary><ul><li><a href="../../log/news/index.html">news</a><span class="sl">/</span></li><li><a href="../../log/changelog/index.html">changelog</a></li></ul></details></li>
+<li class="f folder-etc"><details><summary><a href="../../etc/index.html">etc</a><span class="sl">/</span></summary><ul><li><a href="../../etc/colophon/index.html">colophon</a></li><li><a href="../../etc/mirrors/index.html">mirrors</a></li><li><a href="../../etc/neighbours/index.html">neighbours</a></li><li><a href="../../etc/sitemap/index.html">sitemap</a></li><li><a href="../../etc/feed.xml">feed.xml</a></li></ul></details></li>
+</ul>
+</nav>
+<footer class="eof">
+<p>EOF</p>
+<p>[<a href="https://github.com/lot0x2c/lot0x2c.github.io/blob/main/home/desk/index.html">html</a>] [<a href="../../etc/feed.xml">rss</a>] [<a href="http://x7j2xv6vreo66zj2vxlnz2akw4d2bojatkwkgtp2qf7m3euayinvmuvd.onion/">tor</a>] [<a href="https://github.com/lot0x2c/lot0x2c.github.io">source</a>]</p>
+</footer>
+<!-- /nav -->
+</body>
+</html>
