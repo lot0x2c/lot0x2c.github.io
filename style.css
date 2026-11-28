@@ -6,7 +6,7 @@
 :root { --ff: "DejaVu Sans", sans-serif; color-scheme: light dark; --bg:#ffffff; --text:#111111; --muted:#5f5f5f; --link:#2a7a1a; --bar1:transparent; --bar2:#8c8c8c; --head:#226614; --teal:#2a7a1a; --panel:#f6f6f6; --line:#c4c4c4; --zebra:#f3f3f3; --bartext:#ffffff; --barbg:linear-gradient(to bottom, #7d3f86 0%, #652d70 50%, #55235f 51%, #5e2869 100%); --barborder:#45194e; --rule:linear-gradient(to right, #226614, #6b2a74); --pagegrad:none; --navbg:none; --pregrad:none; --barshadow:0 -1px 0 rgb(0 0 0 / 0.3); --navhead:#6b2a74; --accent:#6b2a74; --hover:#f6eff8; --mark:#ecd9f0; }
 @media (prefers-color-scheme: dark) { :root { --bg:#151515; --text:#dddddd; --muted:#9a9a9a; --link:#7cc95a; --bar1:transparent; --bar2:#4a4a4a; --head:#8fd46a; --teal:#7cc95a; --panel:#1d1d1d; --line:#474747; --zebra:#1b1b1b; --bartext:#ffffff; --barbg:linear-gradient(to bottom, #5e3168 0%, #4c2656 50%, #3f1d48 51%, #46214f 100%); --barborder:#33163a; --rule:linear-gradient(to right, #8fd46a, #c98ad6); --pagegrad:none; --navbg:none; --pregrad:none; --barshadow:0 -1px 0 rgb(0 0 0 / 0.4); --navhead:#c98ad6; --accent:#c98ad6; --hover:#241a27; --mark:#43284a; } }
 a { color: var(--link); }
-/* the font switch at the bottom of the sidebar (qc.js) */
+/* the font switch at the bottom of the sidebar (font.js) */
 :root[data-font="mono"] { --ff: "DejaVu Sans Mono", monospace; }
 body { background: var(--bg); color: var(--text); max-width: 72ch; margin: 0; padding: 1em; font: 1em/1.6 var(--ff); overflow-wrap: anywhere; }
 p, ul, ol, pre, figure, details { margin-block: 1em; }
@@ -90,65 +90,13 @@ nav.site .nh { color: var(--head); font-weight: bold; margin: 1em 0 0.1em; }
   body:has(> nav.site) { padding-left: calc(13.75rem + 2.6rem); }
   nav.site { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; box-sizing: border-box; width: 13.75rem; height: 100vh; overflow-y: auto; margin: 0; padding: 1em .85rem 1em .45rem; border: 0; border-right: 1px solid var(--line); }
 }
-/* themes. paper is the one in use; the others are kept but nothing selects them */
-:root[data-theme="mint"] { color-scheme: light; --bg:#f0fbf8; --text:#14292a; --muted:#4d7a76; --link:#007a72; --bar1:#ccf0ec; --bar2:#fde1ee; --head:#b0246f; --teal:#00958a; --panel:#dbf3f0; --line:#aedcd6; }
-:root[data-theme="mint-dark"] { color-scheme: dark; --bg:#0b1617; --text:#cbe9e6; --muted:#7caba6; --link:#5eeedc; --bar1:#0e3335; --bar2:#3a1a2c; --head:#ff8fc4; --teal:#2fe3cc; --panel:#12262a; --line:#2f5a58; }
-:root[data-theme="autumn"] { color-scheme: light; --bg:#fbf1e2; --text:#3a2414; --muted:#8a6346; --link:#b04a12; --bar1:#f6d9b4; --bar2:#f1c6a2; --head:#9c2f0e; --teal:#c06a1a; --panel:#f3e1c8; --line:#dfbc93; }
-:root:not([data-theme]), :root[data-theme="paper"] { color-scheme: light; --bg:#ffffff; --text:#111111; --muted:#666666; --link:#0000cc; --bar1:#eeeeee; --bar2:#eeeeee; --head:#111111; --teal:#444444; --panel:#f4f4f4; --line:#cccccc; }
-:root[data-theme="phosphor"] { color-scheme: dark; --bg:#050a05; --text:#7dff8a; --muted:#3fa34b; --link:#c8ff6e; --bar1:#0d2410; --bar2:#0d2410; --head:#c8ff6e; --teal:#7dff8a; --panel:#0b160c; --line:#1f4a24; }
+/* paper colours, over the defaults above */
+:root { color-scheme: light; --bg:#ffffff; --text:#111111; --muted:#666666; --link:#0000cc; --bar1:#eeeeee; --bar2:#eeeeee; --head:#111111; --teal:#444444; --panel:#f4f4f4; --line:#cccccc; }
 .ft { position: sticky; bottom: 0; margin: 1.5em 0 0; padding: 0.4em 0 0.2em; background: var(--bg); border-top: 2px dotted var(--line); color: var(--muted); }
 .ft button { font: inherit; padding: 0; color: var(--link); background: none; border: 0; cursor: pointer; }
 .ft button:hover { text-decoration: underline; }
 :root:not([data-font="mono"]) .ft [value="sans"], :root[data-font="mono"] .ft [value="mono"] { color: var(--text); font-weight: bold; cursor: default; text-decoration: none; }
 @media (min-width: 800px) { nav.site > .ft { margin-top: auto; padding-bottom: 0; } }
-/* market: the default look (auto, market, market-dark); retro shares the layout with mint colours. an old plain marketplace page:
-   white, bold green links, grey header bars with white text, striped tables */
-:root[data-theme="market"] { color-scheme: light; --bg:#ffffff; --text:#111111; --muted:#5f5f5f; --link:#2a7a1a; --bar1:transparent; --bar2:#8c8c8c; --head:#226614; --teal:#2a7a1a; --panel:#f6f6f6; --line:#c4c4c4; --zebra:#f3f3f3; --bartext:#ffffff; --barbg:linear-gradient(to bottom, #7d3f86 0%, #652d70 50%, #55235f 51%, #5e2869 100%); --barborder:#45194e; --rule:linear-gradient(to right, #226614, #6b2a74); --pagegrad:none; --navbg:none; --pregrad:none; --barshadow:0 -1px 0 rgb(0 0 0 / 0.3); --navhead:#6b2a74; --accent:#6b2a74; --hover:#f6eff8; --mark:#ecd9f0; }
-:root[data-theme="market-dark"] { color-scheme: dark; --bg:#151515; --text:#dddddd; --muted:#9a9a9a; --link:#7cc95a; --bar1:transparent; --bar2:#4a4a4a; --head:#8fd46a; --teal:#7cc95a; --panel:#1d1d1d; --line:#474747; --zebra:#1b1b1b; --bartext:#ffffff; --barbg:linear-gradient(to bottom, #5e3168 0%, #4c2656 50%, #3f1d48 51%, #46214f 100%); --barborder:#33163a; --rule:linear-gradient(to right, #8fd46a, #c98ad6); --pagegrad:none; --navbg:none; --pregrad:none; --barshadow:0 -1px 0 rgb(0 0 0 / 0.4); --navhead:#c98ad6; --accent:#c98ad6; --hover:#241a27; --mark:#43284a; }
-:root[data-theme="retro"] { color-scheme: light; --bg:#ffffff; --text:#14292a; --muted:#4d7a76; --link:#007a72; --bar1:transparent; --bar2:#fde1ee; --head:#b0246f; --teal:#00958a; --panel:#eef9f7; --line:#aedcd6; --zebra:#f4fbfa;
-  --bartext:#b0246f; --barbg:linear-gradient(to bottom, #fff5fa 0%, #fde1ee 48%, #f8cde1 52%, #fcdfec 100%); --barborder:#efb6d0;
-  --rule:linear-gradient(to right, #00958a, #b0246f); --pagegrad:linear-gradient(to bottom, #e4f7f3, #ffffff 260px); --navbg:linear-gradient(to right, #f3fbf9, #ffffff);
-  --pregrad:linear-gradient(to bottom, #f6fcfb, #e6f6f3); --barshadow:0 1px 0 rgb(255 255 255 / 0.7); --navhead:#b0246f; }
-:root[data-theme="retro-dark"] { color-scheme: dark; --bg:#0b1617; --text:#cbe9e6; --muted:#7caba6; --link:#5eeedc; --bar1:transparent; --bar2:#3a1a2c; --head:#ff8fc4; --teal:#2fe3cc; --panel:#12262a; --line:#2f5a58; --zebra:#0f1f21;
-  --bartext:#ff8fc4; --barbg:linear-gradient(to bottom, #55253f 0%, #421d31 48%, #331626 52%, #3c1a2d 100%); --barborder:#5e2c47;
-  --rule:linear-gradient(to right, #2fe3cc, #ff8fc4); --pagegrad:linear-gradient(to bottom, #10282a, #0b1617 260px); --navbg:linear-gradient(to right, #0e2022, #0b1617);
-  --pregrad:linear-gradient(to bottom, #13292d, #0f2124); --barshadow:none; --navhead:#ff8fc4; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) a { font-weight: bold; text-decoration: none; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) a:hover { text-decoration: underline; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) h1 { font-size: 1.6em; line-height: 1.25; color: var(--head); background: none; border-bottom: 2px solid; border-image: var(--rule) 1; padding-bottom: 0.25em; margin-bottom: 0.4em; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) h2 { background: none; color: var(--text); border-bottom: 1px solid var(--line); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) main details:not(.n) > summary { background: var(--barbg); color: var(--bartext); border: 1px solid var(--barborder); border-radius: 3px; padding: 0.15em 0.45em; text-shadow: var(--barshadow, none); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) main details.n > summary { color: var(--link); font-weight: bold; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) main details.n > summary::before { color: var(--muted); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) pre { border: 1px solid var(--line); background: var(--pregrad, var(--panel)); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) :not(pre) > code { background: var(--zebra); border: 1px solid var(--line); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) th { background: var(--barbg); color: var(--bartext); padding: 0.2em 0.6em; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) td { padding: 0.2em 0.6em; border-bottom: 1px solid var(--line); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) tr:nth-child(even) td { background: var(--zebra); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) .back { border-bottom: 1px solid var(--line); padding-bottom: 0.4em; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) .back a { font-weight: bold; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) nav.site .nh { color: var(--navhead, var(--head)); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) nav.site .nh::after { content: ":"; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) nav.site a { font-weight: normal; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) nav.site [aria-current] { color: var(--navhead, var(--head)); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) nav.site { border-color: var(--line); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) .mine { color: var(--head); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) body { background: var(--pagegrad, none) no-repeat, var(--bg); }
-@media (min-width: 800px) { :root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) nav.site { background: var(--navbg, none), var(--bg); } }
-/* market polish: lists read like the rows of an old feedback table */
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) .reads .s { color: var(--muted); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) h1 { letter-spacing: -0.01em; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) .date { margin-top: 0; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) main details:not(.n) > summary:hover { filter: brightness(1.06); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) footer { border-top-color: var(--line); }
-/* small accents: a stripe on top, plum on hover, focus, selection and code */
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) a:hover { color: var(--accent, var(--head)); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) ::selection { background: var(--accent, var(--head)); color: #ffffff; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) :focus-visible { outline: 2px solid var(--accent, var(--head)); outline-offset: 2px; }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) :not(pre) > code { color: var(--accent, var(--head)); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) pre { border-left: 3px solid var(--accent, var(--head)); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) ul.reads li:hover, :root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) ul.posts li:hover { background: var(--hover, var(--zebra)); }
-:root:is([data-theme="mint-paper"], [data-theme^="market"], [data-theme^="retro"]) { scrollbar-color: var(--accent, var(--head)) transparent; }
 nav.site .prompt { margin: 0 0 0.7em; }
 nav.site .tree > li { margin-block: 0.25em; }
 nav.site .tree .sl { display: none; }
@@ -175,64 +123,6 @@ table.meta th { color: var(--muted) !important; padding-inline-end: 1em !importa
 footer.eof { border-top: 2px dotted var(--line); margin-top: 2em; color: var(--muted); font-size: 0.9em; }
 footer.eof p { margin: 0.3em 0; }
 pre.log, pre.term { border-left-width: 1px; }
-
-:root[data-theme="mint-paper"], :root[data-theme^="market"] {
-  --head: var(--text);
-  --barbg: var(--panel);
-  --bartext: var(--text);
-  --barborder: var(--line);
-  --barshadow: none;
-  --accent: var(--link);
-  --navhead: var(--text);
-  --rule: linear-gradient(var(--line), var(--line));
-}
-:root:is([data-theme="mint-paper"], [data-theme^="market"]) main a {
-  font-weight: normal;
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-
-/* Paper content with a Retro Mint directory. */
-:root[data-theme="mint-paper"] {
-  color-scheme: light;
-  --bg: #fdfcf9;
-  --text: #252926;
-  --muted: #595b57;
-  --link: #284d70;
-  --head: var(--text);
-  --teal: var(--link);
-  --line: #d1d1cb;
-  --panel: #f2f2ed;
-  --zebra: #f5f5f1;
-  --hover: #eeeee8;
-}
-:root[data-theme="mint-paper"] nav.site {
-  --bg: #f7fbf8;
-  --link: #00675d;
-  --accent: var(--link);
-  --teal: var(--link);
-  --line: #c5d3cb;
-  --panel: #eff5f0;
-  --section-row: #d4e8df;
-  --subsection-row: #e5f1ea;
-  --page-row: #f0f6f1;
-  background: var(--bg);
-}
-:root[data-theme="mint-paper"] h1 {
-  font-size: 1.85em;
-  border-bottom: 1px solid var(--line);
-  border-image: none;
-}
-:root[data-theme="mint-paper"] nav.site .prompt {
-  background: #f4e9ef;
-  border-bottom: 1px solid #dac7d1;
-  padding: 0.3em 0.45em;
-  margin-bottom: 0.65em;
-}
-:root[data-theme="mint-paper"] nav.site .prompt a { color: #653650; }
-:root[data-theme="mint-paper"] main details:not(.n) > summary {
-  border-radius: 0;
-}
 
 nav.site .tree {
   --row-bg: var(--section-row, light-dark(#dce5db, #212b22));
