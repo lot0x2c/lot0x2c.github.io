@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bare minimum to get openbsd running · lot0x2c</title>
-<link rel="stylesheet" href="../../../style.css?v=50ebafc9">
+<link rel="stylesheet" href="../../../style.css?v=a1bc6269">
 <script src="../../../switches.js"></script>
 </head>
 <body>
 <main>
-<p class="back"><span class="host">lot0x2c</span>:<a href="../../../index.html">~</a>/<a href="../../index.html">writing</a>/<a href="../index.html">tutorials</a>/<span class="cwd">openbsd</span><span class="host">$</span></p>
+<p class="back"><a href="../../index.html">writing</a> / <a href="../index.html">tutorials</a> / <span class="cwd">openbsd</span></p>
 <h1>bare minimum to get openbsd running</h1>
 <table class="meta">
 <tr><th>created</th><td>2026-11-22</td></tr>
@@ -24,7 +24,7 @@ breaks, I can name the piece that broke. OpenBSD fits that well. The installer
 is text, the configuration is a handful of plain files, and the base system
 already includes X, a terminal and a window manager.</p>
 <p>This is the shortest path I know from an empty laptop to a usable OpenBSD
-7.9 session. By "bare minimum" I mean four things: Wi-Fi, a way to install
+7.9 session. By "bare minimum" I mean four things :: Wi-Fi, a way to install
 packages, a terminal, and a window manager. (No desktop environment, no panel,
 no compositor.) Everything ships with the base system except two optional
 packages and (on some laptops) the firmware for the wireless chip.</p>
@@ -69,7 +69,7 @@ Wi-Fi section shows how to find it).</p>
 <li><a href="#connect-to-wi-fi">connect to wi-fi</a></li>
 <li><a href="#install-a-couple-of-comforts">install a couple of comforts</a></li>
 <li><a href="#start-a-graphical-session">start a graphical session</a></li>
-<li><a href="#the-objection-you-could-just-install-a-desktop">the objection: "you could just install a desktop"</a></li>
+<li><a href="#the-objection-you-could-just-install-a-desktop">the objection :: "you could just install a desktop"</a></li>
 <li><a href="#what-i-took-from-it">what i took from it</a></li>
 </ol>
 </details>
@@ -79,7 +79,7 @@ Wi-Fi section shows how to find it).</p>
 <ul>
 <li>A USB stick you're willing to erase.</li>
 <li>Ethernet (if you can get it). Some wireless chips need firmware that has
-to be downloaded, so you need the network to get the network.</li>
+to be downloaded,, so you need the network to get the network.</li>
 <li>A backup of anything on the laptop's disk. (The steps below give the
 installer the whole disk, and it erases it.)</li>
 </ul>
@@ -89,19 +89,19 @@ installer the whole disk, and it erases it.)</li>
 <span id="write-the-installer-to-a-usb-stick"></span>
 <p>Download <code>install79.img</code> and the <code>SHA256</code> file from
 a mirror listed in <a href="https://www.openbsd.org/faq/faq4.html">the installation guide</a>.
-Check that the download isn't damaged:</p>
+Check that the download isn't damaged ::</p>
 <pre>sha256sum install79.img
 grep install79.img SHA256</pre>
 <p>The two hashes must be identical. That rules out an accident. It doesn't
 rule out a dishonest mirror (which can publish a correct hash of the wrong
 image). If you already have an OpenBSD machine, <code>signify</code> checks the
-project's signature (which does):</p>
+project's signature (which does) ::</p>
 <pre>signify -Cp /etc/signify/openbsd-79-base.pub -x SHA256.sig install79.img</pre>
-<p>Then find the stick and write the image to it. On Linux:</p>
+<p>Then find the stick and write the image to it. On Linux ::</p>
 <pre>lsblk
 sudo dd if=install79.img of=/dev/sdX bs=1M conv=fsync status=progress</pre>
 <p>Replace <code>sdX</code> with the stick, and use the whole device
-(<code>sdb</code>), not a partition (<code>sdb1</code>). <code>dd</code> doesn't ask whether you're sure, so read the <code>lsblk</code> output twice. (The size column is the easiest way to tell the stick from the
+(<code>sdb</code>), not a partition (<code>sdb1</code>). <code>dd</code> doesn't ask whether you're sure,, so read the <code>lsblk</code> output twice. (The size column is the easiest way to tell the stick from the
 internal disk.)</p>
 </details>
 <details>
@@ -110,18 +110,18 @@ internal disk.)</p>
 <p>Boot from the stick (the boot menu key is usually F12, F9 or Esc,
 depending on the laptop) and type <code>i</code> for (I)nstall. Most
 questions show a default in brackets, and Enter accepts it. The ones worth
-reading:</p>
+reading ::</p>
 <ul>
-<li><b>Network:</b> configure <code>em0</code> (or whatever your Ethernet is
+<li><b>Network ::</b> configure <code>em0</code> (or whatever your Ethernet is
 called) with <code>autoconf</code> if it's plugged in. Leave Wi-Fi for
 later.</li>
 <li><b>Setup a user?</b> Yes. Make a normal user (you'll do your daily work
 as that user, not as root).</li>
 <li><b>Do you expect to run the X Window System?</b> Yes.</li>
 <li><b>Start X with xenodm?</b> If you answer yes, you can skip the <code>rcctl</code> step at the end.</li>
-<li><b>Disk:</b> the whole disk with the automatic layout is fine for a
+<li><b>Disk ::</b> the whole disk with the automatic layout is fine for a
 first install.</li>
-<li><b>Sets:</b> keep the X sets selected (<code>xbase</code>, <code>xshare</code>, <code>xfont</code>, <code>xserv</code>). Without them
+<li><b>Sets ::</b> keep the X sets selected (<code>xbase</code>, <code>xshare</code>, <code>xfont</code>, <code>xserv</code>). Without them
 there's no graphical session, only the console.</li>
 </ul>
 <p>When it finishes, reboot and take the stick out. If the installer had a
@@ -133,12 +133,12 @@ step, so that <code>doas</code> works).</p>
 <summary>Give your user doas</summary>
 <span id="give-your-user-doas"></span>
 <p><code>doas</code> runs one command as root (like <code>sudo</code>). Log
-in as your normal user and become root:</p>
+in as your normal user and become root ::</p>
 <pre>su -</pre>
 <p>Check that your user is in the <code>wheel</code> group with <code>id
 username</code>. Then (still as root) put this one line in <code>/etc/doas.conf</code>:</p>
 <pre>permit persist :wheel</pre>
-<p>It means: members of <code>wheel</code> may run commands as root, and
+<p>It means :: members of <code>wheel</code> may run commands as root, and
 (after you type your password) <code>doas</code> won't ask again for a few
 minutes. Exit the root shell and test it (<code>doas whoami</code> should
 print <code>root</code>).</p>
@@ -146,10 +146,10 @@ print <code>root</code>).</p>
 <details>
 <summary>Connect to Wi-Fi</summary>
 <span id="connect-to-wi-fi"></span>
-<p>List the interfaces and find the wireless one:</p>
+<p>List the interfaces and find the wireless one ::</p>
 <pre>ifconfig</pre>
 <p>On my laptop <code>iwm0</code> is the Intel Wi-Fi and <code>em0</code> is
-Ethernet. Bring the wireless one up and scan for networks:</p>
+Ethernet. Bring the wireless one up and scan for networks ::</p>
 <pre>doas ifconfig iwm0 up
 doas ifconfig iwm0 scan</pre>
 <p>To make the connection survive a reboot, it goes in <code>/etc/hostname.iwm0</code>. That file will hold your Wi-Fi password in
@@ -158,11 +158,11 @@ plain text, so set its permissions before you write the password into it
 <pre>doas touch /etc/hostname.iwm0
 doas chmod 600 /etc/hostname.iwm0
 doas vi /etc/hostname.iwm0</pre>
-<p>Put these two lines in it:</p>
+<p>Put these two lines in it ::</p>
 <pre>join "YOUR_SSID" wpakey "YOUR_PASSWORD"
 inet autoconf</pre>
 <p>The first line joins the access point. The second asks DHCP for an IP
-address, a gateway and DNS servers. Apply it and check each part:</p>
+address, a gateway and DNS servers. Apply it and check each part ::</p>
 <pre>doas sh /etc/netstart iwm0
 ifconfig iwm0
 netstat -rn -f inet
@@ -170,7 +170,7 @@ ping -c 3 1.1.1.1
 ping -c 3 openbsd.org</pre>
 <p><code>status: active</code> in the <code>ifconfig</code> output only
 means the laptop is talking to the access point. It doesn't mean anything is
-talking back.</p>
+talking back..</p>
 <figure>
 <svg class="fig" viewBox="0 0 480 350" role="img" aria-label="The network chain: interface up, then wireless association, then DHCP lease, then default route, then DNS, each with the command that checks it.">
 <defs>
@@ -209,7 +209,7 @@ networks block ping, so on those a failure here isn't proof.)</p>
 <details>
 <summary>Install a couple of comforts</summary>
 <span id="install-a-couple-of-comforts"></span>
-<p>The base system already has a shell, <code>vi</code> and <code>xterm</code>. I added two packages:</p>
+<p>The base system already has a shell, <code>vi</code> and <code>xterm</code>. I added two packages ::</p>
 <pre>doas pkg_add neovim fish</pre>
 <p><code>pkg_add</code> already knows which mirror to use (the
 installer wrote it to <code>/etc/installurl</code>). (Neither package is
@@ -219,11 +219,11 @@ needed for anything that follows.)</p>
 <summary>Start a graphical session</summary>
 <span id="start-a-graphical-session"></span>
 <p>As your normal user, create <code>~/.xsession</code> (the script that
-runs after you log in graphically):</p>
+runs after you log in graphically) ::</p>
 <pre>printf '#!/bin/sh\nexec cwm\n' &gt; ~/.xsession
 chmod +x ~/.xsession</pre>
 <p>Then enable the display manager (<code>xenodm</code>, which shows the
-login screen):</p>
+login screen) ::</p>
 <pre>doas rcctl enable xenodm
 doas rcctl start xenodm</pre>
 <p>Log in. You get X, cwm and an empty screen. <code>Ctrl+Alt+Return</code> opens an xterm, <code>Alt+Tab</code> switches windows, and <code>man cwm</code> lists the rest.</p>
@@ -246,31 +246,31 @@ doas rcctl start xenodm</pre>
 <text x="120" y="263" class="m">drivers for the screen and input</text>
 </svg>
 <figcaption>The whole desktop, one job per piece. xenodm starts the X
-server and shows the login; <code>~/.xsession</code> starts cwm; you start
+server and shows the login;; <code>~/.xsession</code> starts cwm;; you start
 xterm.</figcaption>
 </figure>
 </details>
 <details>
-<summary>The objection: "you could just install a desktop"</summary>
+<summary>The objection :: "you could just install a desktop"</summary>
 <span id="the-objection-you-could-just-install-a-desktop"></span>
 <p>You could. <code>doas pkg_add xfce</code> gets you most of the way to one,
 and if you want a desktop and don't care what it's made of, do that. It's the
 better choice for that purpose. But then a broken screen could be the fault of
 any program the desktop brought with it. Here it's X, xenodm, cwm or
-xterm. With four suspects you can question all of them.</p>
+xterm. With four suspects you can question all of them..</p>
 </details>
 <details>
 <summary>What I took from it</summary>
 <span id="what-i-took-from-it"></span>
-<p>The network is a chain: interface, association, DHCP, address and
-gateway, DNS. Once I knew the order, debugging stopped being a matter of
-trying nameservers until one worked. The desktop is a chain too: X draws,
-xenodm logs you in, cwm manages the windows. Each piece has one job, so when
+<p>The network is a chain :: interface -&gt; association -&gt; DHCP -&gt; address and
+gateway -&gt; DNS. Once I knew the order, debugging stopped being a matter of
+trying nameservers until one worked. The desktop is a chain too :: X draws -&gt;
+xenodm logs you in -&gt; cwm manages the windows. Each piece has one job, so when
 something breaks, I can name the piece. The "c" in cwm is for "calm" (with
-this few features, it can afford to be).</p>
+this few features,,, it can afford to be).</p>
 <p>If you want a system you understand, start this small and add things only
 when you notice they're missing. Further reading (all from the OpenBSD
-project): <a href="https://www.openbsd.org/faq/faq6.html">networking</a>, <a href="https://www.openbsd.org/faq/faq11.html">X11</a>, <a href="https://man.openbsd.org/cwm">cwm(1)</a> and <a href="https://man.openbsd.org/hostname.if">hostname.if(5)</a>.</p>
+project) :: <a href="https://www.openbsd.org/faq/faq6.html">networking</a>, <a href="https://www.openbsd.org/faq/faq11.html">X11</a>, <a href="https://man.openbsd.org/cwm">cwm(1)</a> and <a href="https://man.openbsd.org/hostname.if">hostname.if(5)</a>.</p>
 </details>
 </main>
 <!-- nav -->

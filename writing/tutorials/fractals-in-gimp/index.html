@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>goschler-style fractals in gimp · lot0x2c</title>
-<link rel="stylesheet" href="../../../style.css?v=50ebafc9">
+<link rel="stylesheet" href="../../../style.css?v=a1bc6269">
 <script src="../../../switches.js"></script>
 </head>
 <body>
 <main>
-<p class="back"><span class="host">lot0x2c</span>:<a href="../../../index.html">~</a>/<a href="../../index.html">writing</a>/<a href="../index.html">tutorials</a>/<span class="cwd">fractals-in-gimp</span><span class="host">$</span></p>
+<p class="back"><a href="../../index.html">writing</a> / <a href="../index.html">tutorials</a> / <span class="cwd">fractals-in-gimp</span></p>
 <h1>goschler-style fractals in gimp</h1>
 <table class="meta">
 <tr><th>created</th><td>2026-11-25</td></tr>
@@ -33,7 +33,7 @@ colours).</p>
 <li><a href="#by-hand">by hand</a></li>
 <li><a href="#as-a-script">as a script</a></li>
 <li><a href="#what-goes-wrong">what goes wrong</a></li>
-<li><a href="#the-objection-a-website-does-this-in-one-click">the objection: "a website does this in one click"</a></li>
+<li><a href="#the-objection-a-website-does-this-in-one-click">the objection :: "a website does this in one click"</a></li>
 <li><a href="#so">so</a></li>
 </ol>
 </details>
@@ -41,7 +41,7 @@ colours).</p>
 <summary>The word "fractal"</summary>
 <span id="the-word-fractal"></span>
 <p>A fractal has structure at every scale (zoom in, and there's more of it).
-What this note makes isn't one. Zoom in and you find pixels. I use the word
+What this note makes isn't one. Zoom in and you find pixels.. I use the word
 because the picture that started this is called a flower fractal (and because
 "goschler-style mirrored photos" wouldn't tell you what it looks like).</p>
 </details>
@@ -52,7 +52,7 @@ because the picture that started this is called a flower fractal (and because
 Kaleidoscope</b>). It picks a point in the photo, takes a thin wedge next to
 that point, and repeats the wedge around a circle (flipping every other copy
 so the edges meet). Most of the photo is never used. So the important decision
-is which part you keep, and these settings make it:</p>
+is which part you keep, and these settings make it ::</p>
 <table>
 <tr>
 <th>setting</th>
@@ -72,7 +72,7 @@ is which part you keep, and these settings make it:</p>
 </tr>
 <tr>
 <td>Wrap input</td>
-<td>what happens past the photo's edge (on: it continues with mirrored copies; off: the border pixels get smeared outward)</td>
+<td>what happens past the photo's edge (on :: it continues with mirrored copies;; off :: the border pixels get smeared outward)</td>
 </tr>
 </table>
 <p>The stripes in the corners of my picture are the border pixels. That's
@@ -90,7 +90,7 @@ bud, and a drawing of the GNU and Tux at a campfire. (I wrote this with GIMP
 <li><b>Boost the contrast.</b> Duplicate the layer, set the copy to <i>Overlay</i> and merge down. Do it twice if the photo is hazy. (A thin wedge
 of a flat photo is one flat colour, repeated.)</li>
 <li><b>Run Kaleidoscope on the structure photo.</b> Start with 8 mirrors and
-Zoom around 60, then move the center until something you recognise lands in
+Zoom ~60, then move the center until something you recognise lands in
 the middle. (Mine was at 0.25, 0.2.)</li>
 <li><b>Run it on the colour photo</b> (with a different number of mirrors).
 Crop out any white background first (white has no colour to
@@ -98,9 +98,9 @@ give).</li>
 <li><b>Blend.</b> Desaturate the structure layer. Put the colour layer above
 it in <i>LCh Color</i> mode (which keeps the lightness of what's below and
 takes the colour from what's above). Add a copy of it in <i>Overlay</i> at
-about 45% for texture.</li>
-<li><b>Tint.</b> Add a layer filled with purple, in <i>Multiply</i> at about
-55%. (This pulls everything towards one palette.)</li>
+~45% for texture.</li>
+<li><b>Tint.</b> Add a layer filled with purple, in <i>Multiply</i> at
+~55%. (This pulls everything towards one palette.)</li>
 <li><b>Glow.</b> Flatten the image, then use <i>Filters &gt; Artistic &gt;
 Softglow</i> with low brightness, and <i>Filters &gt; Light and Shadow &gt;
 Vignette</i>.</li>
@@ -115,11 +115,11 @@ its edges fade). Put one in the centre and a few around the ring.</li>
 <summary>As a script</summary>
 <span id="as-a-script"></span>
 <p>The same steps up to the glow, in Python (so you can change a number and
-render again). Save it as <code>make.py</code> and run:</p>
+render again). Save it as <code>make.py</code> and run ::</p>
 <pre>gimp-console -i --no-data --quit --batch-interpreter=python-fu-eval \
   -b "exec(open('make.py').read())"</pre>
 <p>Inside GIMP the filter is called <code>gegl:mirrors</code>, and the
-settings have other names (<code>n-segs</code> is Mirrors, <code>o-x</code> and <code>o-y</code> are the center, <code>input-scale</code> is Zoom and <code>warp</code> is Wrap input). <code>warp</code> doesn't warp.</p>
+settings have other names (<code>n-segs</code> is Mirrors, <code>o-x</code> and <code>o-y</code> are the center, <code>input-scale</code> is Zoom and <code>warp</code> is Wrap input). <code>warp</code> doesn't warp..</p>
 <pre>import gi
 gi.require_version("Gimp", "3.0"); gi.require_version("Gegl", "0.4")
 from gi.repository import Gimp, Gio, Gegl
@@ -170,7 +170,7 @@ flt(out, "gegl:softglow", glow_radius=10.0, brightness=0.2, sharpness=0.7)
 flt(out, "gegl:vignette", shape="circle", radius=1.25, softness=0.8, gamma=1.6)
 Gimp.file_save(RUN, img, Gio.File.new_for_path("out.jpg"), None)</pre>
 <p>The two lists of four numbers are crops (x, y, width and height in the
-original photo). They fit my photos. They won't fit yours.</p>
+original photo). They fit my photos. They won't fit yours..</p>
 </details>
 <details>
 <summary>What goes wrong</summary>
@@ -180,17 +180,17 @@ original photo). They fit my photos. They won't fit yours.</p>
 1 means 1%. The photo has been shrunk to a dot in the middle, and the rest is
 its border (smeared).</li>
 <li><b>The middle is empty.</b> The filter shows what's at the center you
-gave it. If that's a wall, you get a symmetrical wall.</li>
+gave it. If that's a wall,,, you get a symmetrical wall.</li>
 <li><b>It's washed out.</b> Boost the contrast before the Kaleidoscope step.
-A mirrored haze is still haze.</li>
+A mirrored haze is still haze..</li>
 <li><b>GIMP never exits.</b> In batch mode, pass <code>--quit</code>.
 (Otherwise it finishes the script and waits.)</li>
 </ul>
 </details>
 <details>
-<summary>The objection: "a website does this in one click"</summary>
+<summary>The objection :: "a website does this in one click"</summary>
 <span id="the-objection-a-website-does-this-in-one-click"></span>
-<p>It does, and if you want one picture of a flower, use the website. But the
+<p>It does,, and if you want one picture of a flower, use the website. But the
 photo goes to whoever runs it (and what they do with it is up to them). Here
 the photo stays on your machine. You can also change one number in the script and
 render it again.</p>

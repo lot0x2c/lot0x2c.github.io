@@ -103,7 +103,6 @@ nav.site .tree details > summary::before { content: "+"; color: var(--muted); }
 nav.site .tree details[open] > summary::before { content: "−"; }
 nav.site .tree a { font-weight: normal; }
 nav.site .tree [aria-current] { font-weight: bold; text-decoration: underline; }
-.back .host { color: var(--muted); }
 .back .cwd { font-weight: bold; }
 table.meta {
   box-sizing: border-box;
@@ -160,7 +159,6 @@ main h1 {
   font: bold clamp(1.4rem, 3.2vw, 1.85rem)/1.25 var(--ff);
   overflow-wrap: anywhere;
 }
-.back {font:.84rem/1.6 "DejaVu Sans Mono",monospace}
 html[data-section] .reads .c {overflow-wrap:anywhere}
 main .reads > li + li {border-top:2px dotted var(--line);padding-top:.4em}
 nav.site .tree > li > details > summary > a::after {
