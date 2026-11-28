@@ -3,10 +3,10 @@
 @font-face { font-family: "icons"; src: url(fonts/icons.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "DejaVu Sans Mono"; src: url(fonts/DejaVuSansMono.woff2) format("woff2"); font-weight: normal; font-display: swap; }
 @font-face { font-family: "DejaVu Sans Mono"; src: url(fonts/DejaVuSansMono-Bold.woff2) format("woff2"); font-weight: bold; font-display: swap; }
-:root { --ff: "DejaVu Sans", sans-serif; color-scheme: light dark; --bg:#ffffff; --text:#111111; --muted:#5f5f5f; --link:#2a7a1a; --bar1:transparent; --bar2:#8c8c8c; --head:#226614; --teal:#2a7a1a; --panel:#f6f6f6; --line:#c4c4c4; --zebra:#f3f3f3; --bartext:#ffffff; --barbg:linear-gradient(to bottom, #7d3f86 0%, #652d70 50%, #55235f 51%, #5e2869 100%); --barborder:#45194e; --rule:linear-gradient(to right, #226614, #6b2a74); --pagegrad:none; --navbg:none; --pregrad:none; --barshadow:0 -1px 0 rgb(0 0 0 / 0.3); --navhead:#6b2a74; --accent:#6b2a74; --hover:#f6eff8; --mark:#ecd9f0; }
-@media (prefers-color-scheme: dark) { :root { --bg:#151515; --text:#dddddd; --muted:#9a9a9a; --link:#7cc95a; --bar1:transparent; --bar2:#4a4a4a; --head:#8fd46a; --teal:#7cc95a; --panel:#1d1d1d; --line:#474747; --zebra:#1b1b1b; --bartext:#ffffff; --barbg:linear-gradient(to bottom, #5e3168 0%, #4c2656 50%, #3f1d48 51%, #46214f 100%); --barborder:#33163a; --rule:linear-gradient(to right, #8fd46a, #c98ad6); --pagegrad:none; --navbg:none; --pregrad:none; --barshadow:0 -1px 0 rgb(0 0 0 / 0.4); --navhead:#c98ad6; --accent:#c98ad6; --hover:#241a27; --mark:#43284a; } }
+:root { --ff: "DejaVu Sans", sans-serif; color-scheme: light; --bg:#ffffff; --text:#111111; --muted:#666666; --link:#0000cc; --bar1:#eeeeee; --bar2:#eeeeee; --head:#111111; --teal:#444444; --panel:#f4f4f4; --line:#cccccc; --accent:#6b2a74; }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#141414; --text:#dddddd; --muted:#999999; --link:#8cb4ff; --bar1:#262626; --bar2:#262626; --head:#eeeeee; --teal:#bbbbbb; --panel:#1e1e1e; --line:#3d3d3d; --accent:#c98ad6; }
 a { color: var(--link); }
-/* the font switch at the bottom of the sidebar (font.js) */
+/* the font and theme switches at the bottom of the sidebar (switches.js) */
 :root[data-font="mono"] { --ff: "DejaVu Sans Mono", monospace; }
 body { background: var(--bg); color: var(--text); max-width: 72ch; margin: 0; padding: 1em; font: 1em/1.6 var(--ff); overflow-wrap: anywhere; }
 p, ul, ol, pre, figure, details { margin-block: 1em; }
@@ -90,12 +90,11 @@ nav.site .nh { color: var(--head); font-weight: bold; margin: 1em 0 0.1em; }
   body:has(> nav.site) { padding-left: calc(13.75rem + 2.6rem); }
   nav.site { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; box-sizing: border-box; width: 13.75rem; height: 100vh; overflow-y: auto; margin: 0; padding: 1em .85rem 1em .45rem; border: 0; border-right: 1px solid var(--line); }
 }
-/* paper colours, over the defaults above */
-:root { color-scheme: light; --bg:#ffffff; --text:#111111; --muted:#666666; --link:#0000cc; --bar1:#eeeeee; --bar2:#eeeeee; --head:#111111; --teal:#444444; --panel:#f4f4f4; --line:#cccccc; }
 .ft { position: sticky; bottom: 0; margin: 1.5em 0 0; padding: 0.4em 0 0.2em; background: var(--bg); border-top: 2px dotted var(--line); color: var(--muted); }
 .ft button { font: inherit; padding: 0; color: var(--link); background: none; border: 0; cursor: pointer; }
 .ft button:hover { text-decoration: underline; }
-:root:not([data-font="mono"]) .ft [value="sans"], :root[data-font="mono"] .ft [value="mono"] { color: var(--text); font-weight: bold; cursor: default; text-decoration: none; }
+:root:not([data-font="mono"]) .ft [value="sans"], :root[data-font="mono"] .ft [value="mono"],
+:root:not([data-theme="dark"]) .ft [value="light"], :root[data-theme="dark"] .ft [value="dark"] { color: var(--text); font-weight: bold; cursor: default; text-decoration: none; }
 @media (min-width: 800px) { nav.site > .ft { margin-top: auto; padding-bottom: 0; } }
 nav.site .prompt { margin: 0 0 0.7em; }
 nav.site .tree > li { margin-block: 0.25em; }
