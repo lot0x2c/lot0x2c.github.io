@@ -13,24 +13,24 @@
 <h1>bare minimum to get openbsd running</h1>
 <table class="meta">
 <tr><th>created</th><td>2026-11-22</td></tr>
-<tr><th>modified</th><td>2026-11-25</td></tr>
+<tr><th>modified</th><td>2026-11-28</td></tr>
 <tr><th>status</th><td><span class="st st-stable">[stable]</span></td></tr>
 <tr><th>related</th><td><a href="../../essays/why-nixos/index.html">why-nixos</a></td></tr>
 <tr><th>tags</th><td>openbsd, install</td></tr>
 </table>
-<p>I wanted a small Unix system I could understand, without a desktop
-environment piled on top of it. By "understand" I mean that when something
+<p>I wanted a small Unix system I could understand (without a desktop
+environment piled on top of it). By "understand" I mean that when something
 breaks, I can name the piece that broke. OpenBSD fits that well. The installer
 is text, the configuration is a handful of plain files, and the base system
 already includes X, a terminal and a window manager.</p>
 <p>This is the shortest path I know from an empty laptop to a usable OpenBSD
 7.9 session. By "bare minimum" I mean four things: Wi-Fi, a way to install
-packages, a terminal, and a window manager. No desktop environment, no panel,
-no compositor. Everything ships with the base system except two optional
-packages and, on some laptops, the firmware for the wireless chip.</p>
-<p>OpenBSD 8.0 came out in October 2026, and this describes 7.9. On 8.0 the file
+packages, a terminal, and a window manager. (No desktop environment, no panel,
+no compositor.) Everything ships with the base system except two optional
+packages and (on some laptops) the firmware for the wireless chip.</p>
+<p>OpenBSD 8.0 came out in October 2026, and this describes 7.9. (On 8.0 the file
 names have 80 in them, and I can't promise the installer asks the same
-questions.</p>
+questions.)</p>
 <figure>
 <svg class="fig small" viewBox="0 0 600 360" role="img" aria-label="Illustration of the finished desktop: two overlapping xterm windows on a plain background, one showing ifconfig output, the other uname and pkg_info.">
 <rect class="box" x="1" y="1" width="598" height="358"></rect>
@@ -52,13 +52,13 @@ questions.</p>
 <tspan class="t">█</tspan>
 </text>
 </svg>
-<figcaption>An illustration, not a screenshot: the finished session. Two
+<figcaption>An illustration (not a screenshot) of the finished session. Two
 xterms, cwm drawing their borders (the focused one in colour), and nothing
 else on the screen.</figcaption>
 </figure>
-<p>The commands below use <code>iwm0</code> as the wireless interface,
-because that's the Intel Wi-Fi on my machine. Yours may have another name;
-the Wi-Fi section shows how to find it.</p>
+<p>The commands below use <code>iwm0</code> as the wireless interface
+(that's the Intel Wi-Fi on my machine). Yours may have another name (the
+Wi-Fi section shows how to find it).</p>
 <details open id="contents">
 <summary>contents</summary>
 <ol>
@@ -78,10 +78,10 @@ the Wi-Fi section shows how to find it.</p>
 <span id="before-you-start"></span>
 <ul>
 <li>A USB stick you're willing to erase.</li>
-<li>Ethernet, if you can get it. Some wireless chips need firmware that has
+<li>Ethernet (if you can get it). Some wireless chips need firmware that has
 to be downloaded, so you need the network to get the network.</li>
-<li>A backup of anything on the laptop's disk. The steps below give the
-installer the whole disk, and it erases it.</li>
+<li>A backup of anything on the laptop's disk. (The steps below give the
+installer the whole disk, and it erases it.)</li>
 </ul>
 </details>
 <details>
@@ -93,16 +93,16 @@ Check that the download isn't damaged:</p>
 <pre>sha256sum install79.img
 grep install79.img SHA256</pre>
 <p>The two hashes must be identical. That rules out an accident. It doesn't
-rule out a dishonest mirror, which can publish a correct hash of the wrong
-image. If you already have an OpenBSD machine, <code>signify</code> checks the
-project's signature, which does:</p>
+rule out a dishonest mirror (which can publish a correct hash of the wrong
+image). If you already have an OpenBSD machine, <code>signify</code> checks the
+project's signature (which does):</p>
 <pre>signify -Cp /etc/signify/openbsd-79-base.pub -x SHA256.sig install79.img</pre>
 <p>Then find the stick and write the image to it. On Linux:</p>
 <pre>lsblk
 sudo dd if=install79.img of=/dev/sdX bs=1M conv=fsync status=progress</pre>
 <p>Replace <code>sdX</code> with the stick, and use the whole device
-(<code>sdb</code>), not a partition (<code>sdb1</code>). <code>dd</code> doesn't ask whether you're sure, so read the <code>lsblk</code> output twice. The size column is the easiest way to tell the stick from the
-internal disk.</p>
+(<code>sdb</code>), not a partition (<code>sdb1</code>). <code>dd</code> doesn't ask whether you're sure, so read the <code>lsblk</code> output twice. (The size column is the easiest way to tell the stick from the
+internal disk.)</p>
 </details>
 <details>
 <summary>Install the base system</summary>
@@ -115,8 +115,8 @@ reading:</p>
 <li><b>Network:</b> configure <code>em0</code> (or whatever your Ethernet is
 called) with <code>autoconf</code> if it's plugged in. Leave Wi-Fi for
 later.</li>
-<li><b>Setup a user?</b> Yes. Make a normal user; you'll do your daily work
-as that user, not as root.</li>
+<li><b>Setup a user?</b> Yes. Make a normal user (you'll do your daily work
+as that user, not as root).</li>
 <li><b>Do you expect to run the X Window System?</b> Yes.</li>
 <li><b>Start X with xenodm?</b> If you answer yes, you can skip the <code>rcctl</code> step at the end.</li>
 <li><b>Disk:</b> the whole disk with the automatic layout is fine for a
@@ -132,16 +132,16 @@ step, so that <code>doas</code> works).</p>
 <details>
 <summary>Give your user doas</summary>
 <span id="give-your-user-doas"></span>
-<p><code>doas</code> runs one command as root, like <code>sudo</code>. Log
+<p><code>doas</code> runs one command as root (like <code>sudo</code>). Log
 in as your normal user and become root:</p>
 <pre>su -</pre>
 <p>Check that your user is in the <code>wheel</code> group with <code>id
-username</code>. Then, still as root, put this one line in <code>/etc/doas.conf</code>:</p>
+username</code>. Then (still as root) put this one line in <code>/etc/doas.conf</code>:</p>
 <pre>permit persist :wheel</pre>
 <p>It means: members of <code>wheel</code> may run commands as root, and
-after you type your password, <code>doas</code> won't ask again for a few
-minutes. Exit the root shell and test it. <code>doas whoami</code> should
-print <code>root</code>.</p>
+(after you type your password) <code>doas</code> won't ask again for a few
+minutes. Exit the root shell and test it (<code>doas whoami</code> should
+print <code>root</code>).</p>
 </details>
 <details>
 <summary>Connect to Wi-Fi</summary>
@@ -153,8 +153,8 @@ Ethernet. Bring the wireless one up and scan for networks:</p>
 <pre>doas ifconfig iwm0 up
 doas ifconfig iwm0 scan</pre>
 <p>To make the connection survive a reboot, it goes in <code>/etc/hostname.iwm0</code>. That file will hold your Wi-Fi password in
-plain text, so set its permissions before you write the password into it.
-That way there's never a moment when another user can read it.</p>
+plain text, so set its permissions before you write the password into it
+(that way there's never a moment when another user can read it).</p>
 <pre>doas touch /etc/hostname.iwm0
 doas chmod 600 /etc/hostname.iwm0
 doas vi /etc/hostname.iwm0</pre>
@@ -201,8 +201,8 @@ talking back.</p>
 <figcaption>Each step needs the one above it, and each has a command that
 checks it. Debug from the top down.</figcaption>
 </figure>
-<p>The order is what saves time. If <code>ping 1.1.1.1</code> works but <code>ping openbsd.org</code> fails, everything above DNS is fine, so look at <code>/etc/resolv.conf</code>. If both fail, the problem is higher up, such as
-no address or no default route. Changing nameservers can't fix that, because
+<p>The order is what saves time. If <code>ping 1.1.1.1</code> works but <code>ping openbsd.org</code> fails, everything above DNS is fine, so look at <code>/etc/resolv.conf</code>. If both fail, the problem is higher up (such as
+no address or no default route). Changing nameservers can't fix that, because
 the packets never get far enough to ask one. (Some
 networks block ping, so on those a failure here isn't proof.)</p>
 </details>
@@ -211,19 +211,19 @@ networks block ping, so on those a failure here isn't proof.)</p>
 <span id="install-a-couple-of-comforts"></span>
 <p>The base system already has a shell, <code>vi</code> and <code>xterm</code>. I added two packages:</p>
 <pre>doas pkg_add neovim fish</pre>
-<p><code>pkg_add</code> already knows which mirror to use, because the
-installer wrote it to <code>/etc/installurl</code>. Neither package is
-needed for anything that follows.</p>
+<p><code>pkg_add</code> already knows which mirror to use (the
+installer wrote it to <code>/etc/installurl</code>). (Neither package is
+needed for anything that follows.)</p>
 </details>
 <details>
 <summary>Start a graphical session</summary>
 <span id="start-a-graphical-session"></span>
-<p>As your normal user, create <code>~/.xsession</code>, the script that
-runs after you log in graphically:</p>
+<p>As your normal user, create <code>~/.xsession</code> (the script that
+runs after you log in graphically):</p>
 <pre>printf '#!/bin/sh\nexec cwm\n' &gt; ~/.xsession
 chmod +x ~/.xsession</pre>
-<p>Then enable the display manager, <code>xenodm</code>, which shows the
-login screen:</p>
+<p>Then enable the display manager (<code>xenodm</code>, which shows the
+login screen):</p>
 <pre>doas rcctl enable xenodm
 doas rcctl start xenodm</pre>
 <p>Log in. You get X, cwm and an empty screen. <code>Ctrl+Alt+Return</code> opens an xterm, <code>Alt+Tab</code> switches windows, and <code>man cwm</code> lists the rest.</p>
@@ -266,11 +266,11 @@ xterm. With four suspects you can question all of them.</p>
 gateway, DNS. Once I knew the order, debugging stopped being a matter of
 trying nameservers until one worked. The desktop is a chain too: X draws,
 xenodm logs you in, cwm manages the windows. Each piece has one job, so when
-something breaks, I can name the piece. The "c" in cwm is for "calm". With
-this few features, it can afford to be.</p>
+something breaks, I can name the piece. The "c" in cwm is for "calm" (with
+this few features, it can afford to be).</p>
 <p>If you want a system you understand, start this small and add things only
-when you notice they're missing. Further reading, all from the OpenBSD
-project: <a href="https://www.openbsd.org/faq/faq6.html">networking</a>, <a href="https://www.openbsd.org/faq/faq11.html">X11</a>, <a href="https://man.openbsd.org/cwm">cwm(1)</a> and <a href="https://man.openbsd.org/hostname.if">hostname.if(5)</a>.</p>
+when you notice they're missing. Further reading (all from the OpenBSD
+project): <a href="https://www.openbsd.org/faq/faq6.html">networking</a>, <a href="https://www.openbsd.org/faq/faq11.html">X11</a>, <a href="https://man.openbsd.org/cwm">cwm(1)</a> and <a href="https://man.openbsd.org/hostname.if">hostname.if(5)</a>.</p>
 </details>
 </main>
 <!-- nav -->

@@ -13,14 +13,14 @@
 <h1>random vs secure</h1>
 <table class="meta">
 <tr><th>created</th><td>2026-11-23</td></tr>
-<tr><th>modified</th><td>2026-11-25</td></tr>
+<tr><th>modified</th><td>2026-11-28</td></tr>
 <tr><th>status</th><td><span class="st st-stable">[stable]</span></td></tr>
 <tr><th>tags</th><td>security, crypto</td></tr>
 </table>
 <p>Most languages give you two ways to get a random number, and they look
 interchangeable. They aren't. One is fine for shuffling a playlist and
-dangerous for making a password; the other is fine for both. This is how to
-tell them apart, and why there are two.</p>
+dangerous for making a password (the other is fine for both). This is how to
+tell them apart (and why there are two).</p>
 <details open id="contents">
 <summary>contents</summary>
 <ol>
@@ -38,15 +38,15 @@ tell them apart, and why there are two.</p>
 <details>
 <summary>Two meanings of "random"</summary>
 <span id="two-meanings-of-random"></span>
-<p>In programming, "random" usually means <b>pseudorandom</b>: a
-deterministic sequence that looks random. A pseudorandom number generator
+<p>In programming, "random" usually means <b>pseudorandom</b> (a
+deterministic sequence that looks random). A pseudorandom number generator
 (PRNG) keeps some internal state, and every call does two things: it computes
 an output from the state, and it updates the state. Start from the same
-state, which is set by a number called the seed, and you get the same
+state (which is set by a number called the seed) and you get the same
 sequence every time.</p>
 <p><b>Secure</b> random means cryptographically secure: output nobody can
-feasibly predict, even someone who knows the algorithm and has seen every
-output so far. A generator with that property is a CSPRNG.</p>
+feasibly predict (even someone who knows the algorithm and has seen every
+output so far). A generator with that property is a CSPRNG.</p>
 <p>The difference isn't how random the numbers look. A decent PRNG passes the
 usual statistical tests, and so does a CSPRNG. The difference is who can
 predict the next one.</p>
@@ -54,11 +54,11 @@ predict the next one.</p>
 <details>
 <summary>How a plain PRNG gives itself away</summary>
 <span id="how-a-plain-prng-gives-itself-away"></span>
-<p>The simplest PRNG is the linear congruential generator: multiply, add,
-take the remainder. This one uses the multiplier and increment from the
+<p>The simplest PRNG is the linear congruential generator (multiply, add,
+take the remainder). This one uses the multiplier and increment from the
 example in the C standard. The standard's version throws away some of the
-bits before handing you the rest. I kept them all, because it makes the
-problem easier to see:</p>
+bits before handing you the rest. I kept them all (it makes the
+problem easier to see):</p>
 <pre>static unsigned long state = 1;
 
 unsigned long next(void)
@@ -72,12 +72,12 @@ whose state you know is a list of numbers. You can just read ahead.</p>
 <p>Better PRNGs hide their state better, but not well enough to matter
 here:</p>
 <ul>
-<li>The Mersenne Twister, behind Python's <code>random</code>, Ruby's <code>rand</code> and PHP's <code>mt_rand</code>, can be rebuilt from 624
-consecutive 32-bit outputs. After that, every prediction is exact. PHP
-returns 31 of the 32 bits, which makes it more work.</li>
+<li>The Mersenne Twister (behind Python's <code>random</code>, Ruby's <code>rand</code> and PHP's <code>mt_rand</code>) can be rebuilt from 624
+consecutive 32-bit outputs. After that, every prediction is exact. (PHP
+returns 31 of the 32 bits, which makes it more work.)</li>
 <li><code>Math.random()</code> in V8 (Chrome, Node) uses xorshift128+.
 People have recovered its state from a handful of outputs with an SMT
-solver, a program that finds values satisfying a set of equations. The exact
+solver (a program that finds values satisfying a set of equations). The exact
 number of outputs depends on the engine version.</li>
 </ul>
 <p>None of these generators is broken. Being hard to predict was never their
@@ -98,8 +98,8 @@ building was displaying.</p>
 <p>A CSPRNG needs two things: a seed nobody can guess, and a construction in
 which the outputs reveal nothing useful about the state.</p>
 <p>The kernel handles the seed. It collects unpredictable events from the
-hardware, such as interrupt timings and, where the CPU has one, its hardware
-random number instruction, and mixes them into a pool. For the second part,
+hardware (such as interrupt timings and, where the CPU has one, its hardware
+random number instruction) and mixes them into a pool. For the second part,
 Linux and OpenBSD both use the ChaCha20 stream cipher as the generator.
 Working out its state from its output would mean breaking ChaCha20.</p>
 <p>You don't build one yourself. You ask the system:</p>
@@ -137,8 +137,8 @@ Working out its state from its output would mean breaking ChaCha20.</p>
 </table>
 <p>OpenBSD is an exception to the left column. Since 5.7, <code>rand()</code> and <code>random()</code> there return secure output
 unless you call <code>srand_deterministic()</code>. It's the one system I
-know of where <code>rand()</code> is fine for passwords, and it got there by
-ignoring the seed you gave it. Go is a partial exception: recent versions
+know of where <code>rand()</code> is fine for passwords (and it got there by
+ignoring the seed you gave it). Go is a partial exception: recent versions
 start <code>math/rand</code> from a random seed, but its documentation still
 says it should not be used for security-sensitive work. I'd believe the
 documentation.</p>
@@ -158,14 +158,14 @@ they usually do.)</p>
 <p>The fix is about the same length:</p>
 <pre>const bytes = crypto.getRandomValues(new Uint8Array(32));
 const token = Array.from(bytes, b =&gt; b.toString(16).padStart(2, "0")).join("");</pre>
-<p>That's 256 bits from the system's CSPRNG. In Python it's one call: <code>secrets.token_urlsafe(32)</code>.</p>
+<p>That's 256 bits from the system's CSPRNG. (In Python it's one call: <code>secrets.token_urlsafe(32)</code>.)</p>
 </details>
 <details>
 <summary>Looking random isn't being unpredictable</summary>
 <span id="looking-random-isn-t-being-unpredictable"></span>
-<p>I said both kinds pass statistical tests. That deserves a closer look,
-because it's why this mistake is so easy to make. Standard tests, like the
-frequency and runs tests in NIST SP 800-22, compare a sample of bits with
+<p>I said both kinds pass statistical tests. That deserves a closer look
+(it's why this mistake is so easy to make). Standard tests (like the
+frequency and runs tests in NIST SP 800-22) compare a sample of bits with
 what fair, independent coin flips would produce. A test can only reject. A
 large p-value means the test found nothing; it doesn't mean there's nothing
 to find.</p>
@@ -184,12 +184,12 @@ they look great.</p>
 <p>The project <a href="https://github.com/tdvnm/random_vs_secure">Does Random Mean
 Secure?</a> by tdvnm measures this in the smallest setting where every
 number can be computed exactly. Messages and keys are two bits, and the
-cipher is <code>C = M xor K</code>, a one-time pad. The messages 00, 01, 10,
+cipher is <code>C = M xor K</code> (a one-time pad). The messages 00, 01, 10,
 11 have probabilities 0.4, 0.3, 0.2 and 0.1. Each key bit is 1 with
-probability <i>q</i>: at <i>q</i> = 0.5 the key is fair, and above that it's
-biased.</p>
-<p>Leakage is measured as mutual information: how many bits, on average,
-seeing the ciphertext tells you about the message. Zero is perfect secrecy.
+probability <i>q</i> (at <i>q</i> = 0.5 the key is fair, and above that it's
+biased).</p>
+<p>Leakage is measured as mutual information (how many bits, on average,
+seeing the ciphertext tells you about the message). Zero is perfect secrecy.
 The message itself carries about 1.85 bits.</p>
 <table>
 <tr>
@@ -235,9 +235,9 @@ about 0.94. The message is still encrypted. It's encrypted with something you
 could have guessed.</p>
 <p>Bias isn't the only way to fail. Take a key whose bits are each fair, but
 where the second bit copies the first 90% of the time. With the same
-messages, every ciphertext comes out exactly equally likely, so the
-ciphertext alone looks perfect, and it still leaks about 0.53 bits. The
-project's simulation covers this case too.</p>
+messages, every ciphertext comes out exactly equally likely (so the
+ciphertext alone looks perfect), and it still leaks about 0.53 bits. (The
+project's simulation covers this case too.)</p>
 <p>The project is careful about scope, and so is this: it's one cipher, one
 message distribution and one family of keys. It shows that in this setting a
 more predictable key leaks more. It doesn't say how much any particular real
@@ -248,25 +248,25 @@ system leaks.</p>
 <span id="the-objections"></span>
 <p><b>"<code>/dev/random</code> is more secure than <code>/dev/urandom</code>, because it blocks."</b> That was the old advice.
 On Linux since 5.6, <code>/dev/random</code> blocks only until the pool has
-been seeded once at boot, and after that both files give output from the same
-CSPRNG. <code>getrandom(2)</code> with no flags behaves the same way. Use
+been seeded (once, at boot), and after that both files give output from the same
+CSPRNG. (<code>getrandom(2)</code> with no flags behaves the same way.) Use
 either.</p>
 <p><b>"Secure random is slow."</b> It's slower than xorshift, and it doesn't
-matter for tokens: you need 32 bytes, not a billion. The cases where a fast
-PRNG is worth it, like simulations that draw billions of numbers, are cases
+matter for tokens (you need 32 bytes, not a billion). The cases where a fast
+PRNG is worth it (like simulations that draw billions of numbers) are cases
 where you didn't need secrecy anyway.</p>
 <p><b>"So always use the secure one?"</b> Not always. A seeded PRNG is
 predictable on purpose. In a simulation, a test or a game's world generator,
 getting the same sequence from the same seed is the feature. It lets you
-replay exactly what happened, including the bug.</p>
+replay exactly what happened (including the bug).</p>
 </details>
 <details>
 <summary>The rule</summary>
 <span id="the-rule"></span>
 <p>If anyone would gain something by predicting the number, use the secure
 generator. If you'd gain something by reproducing it, use a seeded PRNG and
-write the seed down. If neither, either works, and the secure one is the
-safer default.</p>
+write the seed down. If neither, either works (and the secure one is the
+safer default).</p>
 </details>
 </main>
 <!-- nav -->

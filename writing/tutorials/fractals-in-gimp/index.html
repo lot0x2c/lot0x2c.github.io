@@ -13,15 +13,15 @@
 <h1>goschler-style fractals in gimp</h1>
 <table class="meta">
 <tr><th>created</th><td>2026-11-25</td></tr>
-<tr><th>modified</th><td>2026-11-25</td></tr>
+<tr><th>modified</th><td>2026-11-28</td></tr>
 <tr><th>status</th><td><span class="st st-stable">[stable]</span></td></tr>
 <tr><th>tags</th><td>gimp, art</td></tr>
 </table>
 <p>This is how to turn a photo into a symmetrical, kaleidoscope-like picture
-in GIMP, in the style of Stefan Goschler's <a href="https://www.gnu.org/graphics/goschler-its-me-and-gnu.html">GNU
-art</a>. My avatar is one of those. I don't know how the originals were made.
-This is a way to get close, with one photo for the shapes and another for the
-colours.</p>
+in GIMP (in the style of Stefan Goschler's <a href="https://www.gnu.org/graphics/goschler-its-me-and-gnu.html">GNU
+art</a>). (My avatar is one of those.) I don't know how the originals were made.
+This is a way to get close (with one photo for the shapes and another for the
+colours).</p>
 <figure><img src="mandala.jpg" alt="purple kaleidoscope with a GNU head in the middle and four Tux around it" style="width:100%;height:auto">
 <figcaption>A photo of me, a purple haze bud, a GNU head and four Tux.</figcaption>
 </figure>
@@ -40,18 +40,18 @@ colours.</p>
 <details>
 <summary>The word "fractal"</summary>
 <span id="the-word-fractal"></span>
-<p>A fractal has structure at every scale: zoom in, and there's more of it.
+<p>A fractal has structure at every scale (zoom in, and there's more of it).
 What this note makes isn't one. Zoom in and you find pixels. I use the word
-because the picture that started this is called a flower fractal, and because
-"goschler-style mirrored photos" wouldn't tell you what it looks like.</p>
+because the picture that started this is called a flower fractal (and because
+"goschler-style mirrored photos" wouldn't tell you what it looks like).</p>
 </details>
 <details>
 <summary>What the filter does</summary>
 <span id="what-the-filter-does"></span>
-<p>Nearly all the work is one filter, <b>Filters &gt; Distorts &gt;
-Kaleidoscope</b>. It picks a point in the photo, takes a thin wedge next to
-that point, and repeats the wedge around a circle, flipping every other copy
-so the edges meet. Most of the photo is never used. So the important decision
+<p>Nearly all the work is one filter (<b>Filters &gt; Distorts &gt;
+Kaleidoscope</b>). It picks a point in the photo, takes a thin wedge next to
+that point, and repeats the wedge around a circle (flipping every other copy
+so the edges meet). Most of the photo is never used. So the important decision
 is which part you keep, and these settings make it:</p>
 <table>
 <tr>
@@ -64,62 +64,62 @@ is which part you keep, and these settings make it:</p>
 </tr>
 <tr>
 <td>Center X, Center Y</td>
-<td>the point in the photo the wedge starts from; 0 is the middle</td>
+<td>the point in the photo the wedge starts from (0 is the middle)</td>
 </tr>
 <tr>
 <td>Zoom</td>
-<td>how much of the photo gets in: lower values show more, smaller</td>
+<td>how much of the photo gets in (lower values show more, smaller)</td>
 </tr>
 <tr>
 <td>Wrap input</td>
-<td>what happens past the photo's edge: on, it continues with mirrored copies; off, the border pixels get smeared outward</td>
+<td>what happens past the photo's edge (on: it continues with mirrored copies; off: the border pixels get smeared outward)</td>
 </tr>
 </table>
 <p>The stripes in the corners of my picture are the border pixels. That's
-Wrap input turned off, and the edge of my room going on much longer than it
-does.</p>
+Wrap input turned off (and the edge of my room going on much longer than it
+does).</p>
 </details>
 <details>
 <summary>By hand</summary>
 <span id="by-hand"></span>
 <p>You need a photo for the structure, a photo for the colour, and one or two
 small pictures to hide in the pattern. I used a photo of me, a purple haze
-bud, and a drawing of the GNU and Tux at a campfire. I wrote this with GIMP
-3.0.8.</p>
+bud, and a drawing of the GNU and Tux at a campfire. (I wrote this with GIMP
+3.0.8.)</p>
 <ol>
-<li><b>Boost the contrast.</b> Duplicate the layer, set the copy to <i>Overlay</i> and merge down. Do it twice if the photo is hazy. A thin wedge
-of a flat photo is one flat colour, repeated.</li>
+<li><b>Boost the contrast.</b> Duplicate the layer, set the copy to <i>Overlay</i> and merge down. Do it twice if the photo is hazy. (A thin wedge
+of a flat photo is one flat colour, repeated.)</li>
 <li><b>Run Kaleidoscope on the structure photo.</b> Start with 8 mirrors and
 Zoom around 60, then move the center until something you recognise lands in
-the middle. Mine was at 0.25, 0.2.</li>
-<li><b>Run it on the colour photo</b>, with a different number of mirrors.
-Crop out any white background first, because white has no colour to
-give.</li>
+the middle. (Mine was at 0.25, 0.2.)</li>
+<li><b>Run it on the colour photo</b> (with a different number of mirrors).
+Crop out any white background first (white has no colour to
+give).</li>
 <li><b>Blend.</b> Desaturate the structure layer. Put the colour layer above
-it in <i>LCh Color</i> mode, which keeps the lightness of what's below and
-takes the colour from what's above. Add a copy of it in <i>Overlay</i> at
+it in <i>LCh Color</i> mode (which keeps the lightness of what's below and
+takes the colour from what's above). Add a copy of it in <i>Overlay</i> at
 about 45% for texture.</li>
 <li><b>Tint.</b> Add a layer filled with purple, in <i>Multiply</i> at about
-55%. This pulls everything towards one palette.</li>
+55%. (This pulls everything towards one palette.)</li>
 <li><b>Glow.</b> Flatten the image, then use <i>Filters &gt; Artistic &gt;
 Softglow</i> with low brightness, and <i>Filters &gt; Light and Shadow &gt;
 Vignette</i>.</li>
 <li><b>Hide things.</b> Open each small picture as a layer, crop it to the
-subject, scale it down, and give it a layer mask with a feathered ellipse so
-its edges fade. Put one in the centre and a few around the ring.</li>
+subject, scale it down, and give it a layer mask with a feathered ellipse (so
+its edges fade). Put one in the centre and a few around the ring.</li>
 </ol>
-<p>For the recursive version, run Kaleidoscope again on the finished image,
-before step 7.</p>
+<p>For the recursive version, run Kaleidoscope again on the finished image
+(before step 7).</p>
 </details>
 <details>
 <summary>As a script</summary>
 <span id="as-a-script"></span>
-<p>The same steps up to the glow, in Python, so you can change a number and
-render again. Save it as <code>make.py</code> and run:</p>
+<p>The same steps up to the glow, in Python (so you can change a number and
+render again). Save it as <code>make.py</code> and run:</p>
 <pre>gimp-console -i --no-data --quit --batch-interpreter=python-fu-eval \
   -b "exec(open('make.py').read())"</pre>
 <p>Inside GIMP the filter is called <code>gegl:mirrors</code>, and the
-settings have other names: <code>n-segs</code> is Mirrors, <code>o-x</code> and <code>o-y</code> are the center, <code>input-scale</code> is Zoom and <code>warp</code> is Wrap input. <code>warp</code> doesn't warp.</p>
+settings have other names (<code>n-segs</code> is Mirrors, <code>o-x</code> and <code>o-y</code> are the center, <code>input-scale</code> is Zoom and <code>warp</code> is Wrap input). <code>warp</code> doesn't warp.</p>
 <pre>import gi
 gi.require_version("Gimp", "3.0"); gi.require_version("Gegl", "0.4")
 from gi.repository import Gimp, Gio, Gegl
@@ -169,8 +169,8 @@ out = img.flatten()
 flt(out, "gegl:softglow", glow_radius=10.0, brightness=0.2, sharpness=0.7)
 flt(out, "gegl:vignette", shape="circle", radius=1.25, softness=0.8, gamma=1.6)
 Gimp.file_save(RUN, img, Gio.File.new_for_path("out.jpg"), None)</pre>
-<p>The two lists of four numbers are crops, as x, y, width and height in the
-original photo. They fit my photos. They won't fit yours.</p>
+<p>The two lists of four numbers are crops (x, y, width and height in the
+original photo). They fit my photos. They won't fit yours.</p>
 </details>
 <details>
 <summary>What goes wrong</summary>
@@ -178,27 +178,27 @@ original photo. They fit my photos. They won't fit yours.</p>
 <ul>
 <li><b>You get thin lines on a dark background.</b> Zoom is a percentage, so
 1 means 1%. The photo has been shrunk to a dot in the middle, and the rest is
-its border, smeared.</li>
+its border (smeared).</li>
 <li><b>The middle is empty.</b> The filter shows what's at the center you
 gave it. If that's a wall, you get a symmetrical wall.</li>
 <li><b>It's washed out.</b> Boost the contrast before the Kaleidoscope step.
 A mirrored haze is still haze.</li>
 <li><b>GIMP never exits.</b> In batch mode, pass <code>--quit</code>.
-Otherwise it finishes the script and waits.</li>
+(Otherwise it finishes the script and waits.)</li>
 </ul>
 </details>
 <details>
 <summary>The objection: "a website does this in one click"</summary>
 <span id="the-objection-a-website-does-this-in-one-click"></span>
 <p>It does, and if you want one picture of a flower, use the website. But the
-photo goes to whoever runs it, and what they do with it is up to them. Here
+photo goes to whoever runs it (and what they do with it is up to them). Here
 the photo stays on your machine. You can also change one number in the script and
 render it again.</p>
 </details>
 <details>
 <summary>So</summary>
 <span id="so"></span>
-<p>Choose the wedge first, because everything else is colouring it in. Boost
+<p>Choose the wedge first (everything else is colouring it in). Boost
 the contrast before mirroring, take the colour from a second photo, and keep
 the hidden things small.</p>
 </details>
