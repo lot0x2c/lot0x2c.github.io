@@ -95,7 +95,7 @@ table.opts td:first-child { font-weight: bold; }
 .emacs[data-pal="acid"][data-region="inverse"] .h3::selection { background: var(--b09); }
 
 /* configuration: controls on the left, previews on the right */
-.cfg { width: min(72em, calc(100vw - 48px)); display: grid; grid-template-columns: minmax(280px, 520px) minmax(0, 1fr); gap: 1.5em; align-items: start; margin-top: 1em; }
+.cfg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5em; align-items: start; margin-top: 1em; }
 .cfg-right { position: sticky; top: 0.5em; }
 .cfg-right > p { margin-top: 0; }
 .opt { margin: 0 0 0.9em 0; }
@@ -104,10 +104,13 @@ table.opts td:first-child { font-weight: bold; }
 .opt-vals { margin: 0.15em 0; }
 .opt-doc { margin: 0.15em 0 0 0; font-size: 0.85em; opacity: 0.85; }
 #fmt { margin-top: 0; }
-@media (max-width: 900px) {
-	.cfg { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 70rem) {
+	body:has(.cfg) { max-width: 72em; }
+	main > :not(#configuration) { max-width: 72ch; }
+	.cfg { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 70rem) {
 	.cfg-right { position: static; }
-	.cfg { width: auto; }
 }
 
 

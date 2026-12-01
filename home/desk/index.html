@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>desk · lot0x2c</title>
-<link rel="stylesheet" href="../../style.css?v=a1bc6269">
-<script src="../../switches.js"></script>
+<link rel="stylesheet" href="../../style.css?v=2936bd13">
+<script src="../../switches.js?v=723bdb39"></script>
 </head>
 <body>
 <main>
@@ -35,20 +35,21 @@
 <figure class="swap" tabindex="0"><img src="img/e14-closed.jpg" alt="the thinkpad e14 with its lid closed, covered in stickers" width="686" height="612"><img src="img/e14-open.jpg" alt="the thinkpad e14 open, with emacs on the screen" width="707" height="599"></figure>
 <p><b>thinkpad e14 gen 7.</b> my main machine. it runs <a href="../../writing/essays/why-nixos/index.html">nixos</a>, so the whole system is set up from a few text files. if a change breaks something, i boot the previous version from the boot menu. old versions are kept for thirty days.</p>
 <table class="meta">
-<tr><th>os</th><td>nixos 26.05, x86_64</td></tr>
-<tr><th>cpu</th><td>intel core ultra 7 255h, 16 cores</td></tr>
-<tr><th>clock</th><td>2.0 ghz, 5.1 ghz boost</td></tr>
-<tr><th>gpu</th><td>intel graphics, arrow lake</td></tr>
-<tr><th>ram</th><td>16 gb</td></tr>
-<tr><th>storage</th><td>1 tb ssd, two 512 gb nvme drives</td></tr>
-<tr><th>display</th><td>14", 1920x1200</td></tr>
+<caption>thinkpad e14 gen 7</caption>
+<tr><th scope="row">os</th><td>nixos 26.05, x86_64</td></tr>
+<tr><th scope="row">cpu</th><td>intel core ultra 7 255h, 16 cores</td></tr>
+<tr><th scope="row">clock</th><td>2.0 ghz, 5.1 ghz boost</td></tr>
+<tr><th scope="row">gpu</th><td>intel graphics, arrow lake</td></tr>
+<tr><th scope="row">ram</th><td>16 gb</td></tr>
+<tr><th scope="row">storage</th><td>1 tb ssd, two 512 gb nvme drives</td></tr>
+<tr><th scope="row">display</th><td>14", 1920x1200</td></tr>
 </table>
 <p>the desktop is sway with waybar. rofi starts programs and copyq keeps clipboard history.</p>
 </div>
 <div class="gear l">
 <figure><a href="img/emacs.png"><img src="img/emacs.png" alt="doom emacs on its splash screen, with oeel's file tree open on ~/org in a side window" width="1920" height="1200"></a></figure>
 <p><b>doom emacs.</b> i use emacs for almost everything: files, pdfs, org notes, proverif models and code.</p>
-<p>i use vim keybindings almost everywhere, so doom runs with evil mode.</p>
+<p>i use vim keybindings almost everywhere, so doom runs with evil mode (with <code>+everywhere</code>, so it covers the rest of emacs too, not only text). firefox has vimium. in sway, mod with h, j, k or l moves focus, adding shift moves the window, and resize mode uses the same four keys. fish runs in vi mode and copyq uses vi navigation. the "almost" is rofi, which still moves the cursor with emacs keys.</p>
 <p>i wrote two packages for it: <a href="../../proj/oeel/index.html">oeel</a>, a file tree in a side window that you edit like text, and <a href="../../proj/candyflip/index.html">candyflip</a>, a pink and teal theme with light and dark versions.</p>
 </div>
 <p><b>rice.</b> screenshots of the desktop:</p>
@@ -66,12 +67,13 @@
 <figure class="swap" tabindex="0" style="--ar:2/3"><img src="img/server-open.jpg" alt="the server open, showing fastfetch on openbsd" width="722" height="1086"><img src="img/server-closed.jpg" alt="the server with its lid closed" width="720" height="1086"></figure>
 <p><b>thinkpad t480.</b> my server. it runs <a href="../../writing/tutorials/openbsd/index.html">openbsd</a> and hosts this site's onion mirror, my git repos, and files and backups for my other machines. the only desktop on it is cwm and xterm.</p>
 <table class="meta">
-<tr><th>os</th><td>openbsd 8.0, amd64</td></tr>
-<tr><th>cpu</th><td>intel core i5-7200u, 2 cores</td></tr>
-<tr><th>clock</th><td>2.5 ghz, 3.1 ghz boost</td></tr>
-<tr><th>gpu</th><td>intel hd graphics 620</td></tr>
-<tr><th>ram</th><td>8 gb</td></tr>
-<tr><th>display</th><td>14", 1920x1080</td></tr>
+<caption>thinkpad t480</caption>
+<tr><th scope="row">os</th><td>openbsd 8.0, amd64</td></tr>
+<tr><th scope="row">cpu</th><td>intel core i5-7200u, 2 cores</td></tr>
+<tr><th scope="row">clock</th><td>2.5 ghz, 3.1 ghz boost</td></tr>
+<tr><th scope="row">gpu</th><td>intel hd graphics 620</td></tr>
+<tr><th scope="row">ram</th><td>8 gb</td></tr>
+<tr><th scope="row">display</th><td>14", 1920x1080</td></tr>
 </table>
 <p>it's the only machine here that can be reached from outside, so i hardened it: anything it doesn't need is closed or turned off.</p>
 <ul>
@@ -154,7 +156,7 @@
 </footer>
 </main>
 <!-- nav -->
-<nav class="site">
+<nav class="site" aria-label="Site directory">
 <p class="prompt"><a href="../../index.html">lot0x2c:~$</a></p>
 <ul class="tree">
 <li class="f folder-home"><details open><summary><a href="../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../now/index.html">now</a></li><li><a href="../about/index.html">about</a></li><li><a href="index.html" aria-current="page">desk</a></li><li><a href="../contact/index.html">contact</a></li></ul></details></li>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>oeel · lot0x2c</title>
-<link rel="stylesheet" href="../../style.css?v=a1bc6269">
-<script src="../../switches.js"></script>
+<link rel="stylesheet" href="../../style.css?v=2936bd13">
+<script src="../../switches.js?v=723bdb39"></script>
 </head>
 <body>
 <main>
@@ -33,10 +33,12 @@ the lines, save, and the files on disk change to match. Source on <a href="https
 <details class="sec" id="what-an-edit-does">
 <summary>What an edit does</summary>
 <table>
+<thead>
 <tr>
-<th>you do this in the drawer</th>
-<th>saving does this</th>
+<th scope="col">you do this in the drawer</th>
+<th scope="col">saving does this</th>
 </tr>
+</thead>
 <tr>
 <td>delete a line (<code>dd</code>)</td>
 <td>moves the file to the trash</td>
@@ -88,10 +90,12 @@ when it's installed, and <a href="https://github.com/emacs-evil/evil">evil</a> a
 <details class="sec" id="use">
 <summary>Use</summary>
 <table>
+<thead>
 <tr>
-<th>command</th>
-<th>what it does</th>
+<th scope="col">command</th>
+<th scope="col">what it does</th>
 </tr>
+</thead>
 <tr>
 <td><code>oeel-drawer-toggle</code></td>
 <td>show or hide the drawer; hiding keeps open folders and edits</td>
@@ -134,7 +138,7 @@ refuses names with <code>..</code>, <code>~</code> or a leading <code>/</code>.<
 })();</script>
 </main>
 <!-- nav -->
-<nav class="site">
+<nav class="site" aria-label="Site directory">
 <p class="prompt"><a href="../../index.html">lot0x2c:~$</a></p>
 <ul class="tree">
 <li class="f folder-home"><details><summary><a href="../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../../home/now/index.html">now</a></li><li><a href="../../home/about/index.html">about</a></li><li><a href="../../home/desk/index.html">desk</a></li><li><a href="../../home/contact/index.html">contact</a></li></ul></details></li>

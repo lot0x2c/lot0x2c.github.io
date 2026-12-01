@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>random vs secure · lot0x2c</title>
-<link rel="stylesheet" href="../../../style.css?v=a1bc6269">
-<script src="../../../switches.js"></script>
+<link rel="stylesheet" href="../../../style.css?v=2936bd13">
+<script src="../../../switches.js?v=723bdb39"></script>
 </head>
 <body>
-<main>
+<main class="essay">
 <p class="back"><a href="../../index.html">writing</a> / <a href="../index.html">essays</a> / <span class="cwd">random-vs-secure</span></p>
 <h1>random vs secure</h1>
-<table class="meta">
-<tr><th>created</th><td>2026-11-23</td></tr>
-<tr><th>modified</th><td>2026-11-28</td></tr>
-<tr><th>status</th><td><span class="st st-stable">[stable]</span></td></tr>
-<tr><th>tags</th><td>security, crypto</td></tr>
+<table class="meta publication-meta">
+<caption>essay details</caption>
+<tr><th scope="row">created</th><td>2026-11-23</td></tr>
+<tr><th scope="row">modified</th><td>2026-11-28</td></tr>
+<tr><th scope="row">status</th><td><span class="st st-stable">[stable]</span></td></tr>
+<tr><th scope="row">tags</th><td>security, crypto</td></tr>
 </table>
 <p>Most languages give you two ways to get a random number, and they look
 interchangeable. They aren't. One is fine for shuffling a playlist and
@@ -104,11 +105,13 @@ Linux and OpenBSD both use the ChaCha20 stream cipher as the generator.
 Working out its state from its output would mean breaking ChaCha20.</p>
 <p>You don't build one yourself. You ask the system ::</p>
 <table>
+<thead>
 <tr>
-<th></th>
-<th>predictable (games, simulations, tests)</th>
-<th>secure (tokens, keys, passwords)</th>
+<th scope="col"></th>
+<th scope="col">predictable (games, simulations, tests)</th>
+<th scope="col">secure (tokens, keys, passwords)</th>
 </tr>
+</thead>
 <tr>
 <td>C</td>
 <td><code>rand()</code>, <code>random()</code></td>
@@ -192,11 +195,13 @@ biased).</p>
 seeing the ciphertext tells you about the message). Zero is perfect secrecy.
 The message itself carries ~1.85 bits.</p>
 <table>
+<thead>
 <tr>
-<th><i>q</i></th>
-<th>key entropy (bits)</th>
-<th>leakage (bits)</th>
+<th scope="col"><i>q</i></th>
+<th scope="col">key entropy (bits)</th>
+<th scope="col">leakage (bits)</th>
 </tr>
+</thead>
 <tr>
 <td>0.50</td>
 <td>2.000</td>
@@ -270,7 +275,7 @@ safer default).</p>
 </details>
 </main>
 <!-- nav -->
-<nav class="site">
+<nav class="site" aria-label="Site directory">
 <p class="prompt"><a href="../../../index.html">lot0x2c:~$</a></p>
 <ul class="tree">
 <li class="f folder-home"><details><summary><a href="../../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../../../home/now/index.html">now</a></li><li><a href="../../../home/about/index.html">about</a></li><li><a href="../../../home/desk/index.html">desk</a></li><li><a href="../../../home/contact/index.html">contact</a></li></ul></details></li>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>no such file or directory · lot0x2c</title>
-<link rel="stylesheet" href="/style.css?v=a1bc6269">
-<script src="/switches.js"></script>
+<link rel="stylesheet" href="/style.css?v=2936bd13">
+<script src="/switches.js?v=723bdb39"></script>
 </head>
 <body>
 <main>
@@ -14,7 +14,12 @@ cd: no such file or directory: <span id="req2">/requested-page</span>
 
 $ <a href="/">cd ~</a></pre>
 <script>
-var p = decodeURIComponent(location.pathname);
+var p = location.pathname;
+try {
+  p = decodeURIComponent(p);
+} catch (error) {
+  // A malformed escape is still useful to show as part of the requested path.
+}
 document.getElementById("req").textContent = p;
 document.getElementById("req2").textContent = p;
 </script>

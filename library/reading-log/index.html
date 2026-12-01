@@ -3,48 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>reading · lot0x2c</title>
-<link rel="stylesheet" href="../../style.css?v=a1bc6269">
-<script src="../../switches.js"></script>
+<title>full reading chart · lot0x2c</title>
+<link rel="stylesheet" href="../../style.css?v=2936bd13">
+<script src="../../switches.js?v=723bdb39"></script>
+<script defer src="filters.js"></script>
 </head>
 <body>
 <main>
-<p class="back"><a href="../index.html">library</a> / <span class="cwd">reading-log</span></p>
-<h1>reading</h1>
-<p class="date">[R] reading or read, linked when there's a note · [U] unread · [B] book · [P] paper</p>
+<p class="back"><a href="../index.html">library</a> / <span class="cwd">full reading chart</span></p>
+<h1>full reading chart</h1>
+<p class="date catalog-key">[R] reading or read, linked when there's a note · [U] unread · [B] book · [P] paper</p>
 <!-- [B] book, [P] paper. [R] reading, linked [R] read (opens NAME/). once written, also add it to the notes list, [U] unread -->
-<ul class="reads">
-<li><span class="s">[R] [B]</span><span class="c">goodnight punpun, inio asano <span class="d">vol 4/13</span></span></li>
-<li><span class="s">[R] [B]</span><span class="c">the idiot, dostoevsky</span></li>
-<li><span class="s"><a href="../papers/new-directions/index.html">[R]</a> [P]</span><span class="c"><a href="https://ee.stanford.edu/~hellman/publications/24.pdf">new directions in cryptography</a>, diffie and hellman</span></li>
-<li><span class="s">[R] [B]</span><span class="c"><a href="https://dn760009.eu.archive.org/0/items/kennetharosselementaryanalysis/%5BUndergraduate%20Texts%20in%20Mathematics%5D%20Stephen%20Abbott%20-%20Understanding%20Analysis%20%282015%2C%20Springer%29.pdf">understanding analysis</a>, abbott</span></li>
-<li><span class="s">[R] [B]</span><span class="c"><a href="https://www.statlearning.com/">an introduction to statistical learning</a></span></li>
-<li><span class="s">[R] [B]</span><span class="c"><a href="https://dwest.web.illinois.edu/igt/">introduction to graph theory</a>, west</span></li>
-<li><span class="s"><a href="../../notes/computer-systems/index.html">[R]</a> [B]</span><span class="c"><a href="https://diveintosystems.org/book/index.html">dive into systems</a>, matthews, newhall and webb</span></li>
-<li><span class="s">[R] [B]</span><span class="c">the bell jar, plath</span></li>
-<li><span class="s">[R] [B]</span><span class="c"><a href="https://www.lysator.liu.se/mit-guide/MITLockGuide.pdf">mit guide to lock picking</a>, ted the tool</span></li>
-<li><span class="s">[R] [B]</span><span class="c">tomie, junji ito</span></li>
-<li><span class="s">[R] [B]</span><span class="c">uzumaki, junji ito</span></li>
-<li><span class="s">[R] [B]</span><span class="c">notes from underground, dostoevsky</span></li>
-<li><span class="s"><a href="../books/white-nights/index.html">[R]</a> [B]</span><span class="c">white nights, dostoevsky</span></li>
-<li><span class="s"><a href="../books/the-stranger/index.html">[R]</a> [B]</span><span class="c">the stranger, camus</span></li>
-<li><span class="s"><a href="../books/the-trial/index.html">[R]</a> [B]</span><span class="c">the trial, kafka</span></li>
-<li><span class="s"><a href="../books/metamorphosis/index.html">[R]</a> [B]</span><span class="c">metamorphosis, kafka</span></li>
-<li><span class="s"><a href="../books/crime-and-punishment/index.html">[R]</a> [B]</span><span class="c">crime and punishment, dostoevsky</span></li>
-<li><span class="s"><a href="../books/1984/index.html">[R]</a> [B]</span><span class="c">1984, orwell</span></li>
-<li><span class="s"><a href="../books/animal-farm/index.html">[R]</a> [B]</span><span class="c">animal farm, orwell</span></li>
-<li><span class="s"><a href="../papers/tor/index.html">[R]</a> [P]</span><span class="c"><a href="https://svn-archive.torproject.org/svn/projects/design-paper/tor-design.pdf">tor: the second-generation onion router</a>, dingledine, mathewson and syverson <span class="d">2004</span></span></li>
-<li><span class="s">[U] [P]</span><span class="c"><a href="https://www.freehaven.net/anonbib/cache/BaKaMaMeMo_13.pdf">AnoA: a framework for analyzing anonymous communication protocols</a> <span class="d">2013</span></span></li>
-<li><span class="s">[U] [P]</span><span class="c"><a href="https://www.freehaven.net/anonbib/cache/chaum-mix.pdf">untraceable electronic mail, return addresses, and digital pseudonyms</a>, chaum</span></li>
-<li><span class="s">[U] [P]</span><span class="c"><a href="https://www.cs.huji.ac.il/~dolev/pubs/dolev-yao-ieee-01056650.pdf">on the security of public key protocols</a>, dolev and yao</span></li>
-<li><span class="s">[U] [P]</span><span class="c">how the internet works <span class="d">2002</span></span></li>
-<li><span class="s">[U] [P]</span><span class="c"><a href="https://www.freehaven.net/anonbib/cache/ccs2014-mators.pdf">(nothing else) MATor(s): monitoring the anonymity of tor's path selection</a> <span class="d">2014</span></span></li>
-<li><span class="s">[U] [P]</span><span class="c"><a href="https://eprint.iacr.org/2011/308.pdf">provably secure and practical onion routing</a> <span class="d">2011</span></span></li>
-<li><span class="s">[U] [P]</span><span class="c">UC-OR companion: prerequisites primer</span></li>
-</ul>
+<div class="chart-tools" hidden>
+<div role="group" aria-label="Filter readings">
+<button type="button" value="all" aria-pressed="true">all</button>
+<button type="button" value="book" aria-pressed="false">books</button>
+<button type="button" value="paper" aria-pressed="false">papers</button>
+<button type="button" value="unread" aria-pressed="false">unread</button>
+<button type="button" value="summary" aria-pressed="false">with summaries</button>
+</div>
+<output aria-live="polite"></output>
+</div>
+<p class="chart-legend"><b>●</b> opens a link · ○ marks a category</p>
+<div class="chart-scroll" role="region" tabindex="0" aria-label="Reading chart"><table class="catalog matrix" aria-label="reading journal">
+<thead><tr><th scope="col">title</th><th scope="col"><span>book</span></th><th scope="col"><span>paper</span></th><th scope="col"><span>reading or read</span></th><th scope="col"><span>unread</span></th><th scope="col"><span>entry</span></th><th scope="col"><span>source</span></th><th scope="col"><span>summary</span></th><th scope="col"><span>lectures</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">goodnight punpun, inio asano <span class="d">vol 4/13</span></th><td class="old-key">[R] [B]</td><td>○</td><td></td><td>○</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">the idiot, dostoevsky</th><td class="old-key">[R] [B]</td><td>○</td><td></td><td>○</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://ee.stanford.edu/~hellman/publications/24.pdf">new directions in cryptography</a>, diffie and hellman</th><td class="old-key"><a href="../papers/new-directions/index.html">[R]</a> [P]</td><td></td><td>○</td><td>○</td><td></td><td><a href="../papers/new-directions/index.html" aria-label="entry for new directions in cryptography">●</a></td><td><a href="https://ee.stanford.edu/~hellman/publications/24.pdf" aria-label="source for new directions in cryptography">●</a></td><td><a href="../papers/new-directions/index.html#summary" aria-label="summary for new directions in cryptography">●</a></td><td></td></tr>
+<tr><th scope="row"><a href="https://dn760009.eu.archive.org/0/items/kennetharosselementaryanalysis/%5BUndergraduate%20Texts%20in%20Mathematics%5D%20Stephen%20Abbott%20-%20Understanding%20Analysis%20%282015%2C%20Springer%29.pdf">understanding analysis</a>, abbott</th><td class="old-key">[R] [B]</td><td>○</td><td></td><td>○</td><td></td><td></td><td><a href="https://dn760009.eu.archive.org/0/items/kennetharosselementaryanalysis/%5BUndergraduate%20Texts%20in%20Mathematics%5D%20Stephen%20Abbott%20-%20Understanding%20Analysis%20%282015%2C%20Springer%29.pdf" aria-label="source for understanding analysis">●</a></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://www.statlearning.com/">an introduction to statistical learning</a></th><td class="old-key">[R] [B]</td><td>○</td><td></td><td>○</td><td></td><td></td><td><a href="https://www.statlearning.com/" aria-label="source for an introduction to statistical learning">●</a></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://dwest.web.illinois.edu/igt/">introduction to graph theory</a>, west</th><td class="old-key">[R] [B]</td><td>○</td><td></td><td>○</td><td></td><td></td><td><a href="https://dwest.web.illinois.edu/igt/" aria-label="source for introduction to graph theory">●</a></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://diveintosystems.org/book/index.html">dive into systems</a>, matthews, newhall and webb</th><td class="old-key"><a href="../../notes/computer-systems/index.html">[R]</a> [B]</td><td>○</td><td></td><td>○</td><td></td><td><a href="../../notes/computer-systems/index.html" aria-label="entry for dive into systems">●</a></td><td><a href="https://diveintosystems.org/book/index.html" aria-label="source for dive into systems">●</a></td><td></td><td><a href="../../notes/computer-systems/index.html" aria-label="lecture notes for dive into systems">●</a></td></tr>
+<tr><th scope="row">the bell jar, plath</th><td class="old-key">[R] [B]</td><td>○</td><td></td><td>○</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://www.lysator.liu.se/mit-guide/MITLockGuide.pdf">mit guide to lock picking</a>, ted the tool</th><td class="old-key">[R] [B]</td><td>○</td><td></td><td>○</td><td></td><td></td><td><a href="https://www.lysator.liu.se/mit-guide/MITLockGuide.pdf" aria-label="source for mit guide to lock picking">●</a></td><td></td><td></td></tr>
+<tr><th scope="row">tomie, junji ito</th><td class="old-key">[R] [B]</td><td>○</td><td></td><td>○</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">uzumaki, junji ito</th><td class="old-key">[R] [B]</td><td>○</td><td></td><td>○</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">notes from underground, dostoevsky</th><td class="old-key">[R] [B]</td><td>○</td><td></td><td>○</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">white nights, dostoevsky</th><td class="old-key"><a href="../books/white-nights/index.html">[R]</a> [B]</td><td>○</td><td></td><td>○</td><td></td><td><a href="../books/white-nights/index.html" aria-label="entry for white nights">●</a></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">the stranger, camus</th><td class="old-key"><a href="../books/the-stranger/index.html">[R]</a> [B]</td><td>○</td><td></td><td>○</td><td></td><td><a href="../books/the-stranger/index.html" aria-label="entry for the stranger">●</a></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">the trial, kafka</th><td class="old-key"><a href="../books/the-trial/index.html">[R]</a> [B]</td><td>○</td><td></td><td>○</td><td></td><td><a href="../books/the-trial/index.html" aria-label="entry for the trial">●</a></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">metamorphosis, kafka</th><td class="old-key"><a href="../books/metamorphosis/index.html">[R]</a> [B]</td><td>○</td><td></td><td>○</td><td></td><td><a href="../books/metamorphosis/index.html" aria-label="entry for metamorphosis">●</a></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">crime and punishment, dostoevsky</th><td class="old-key"><a href="../books/crime-and-punishment/index.html">[R]</a> [B]</td><td>○</td><td></td><td>○</td><td></td><td><a href="../books/crime-and-punishment/index.html" aria-label="entry for crime and punishment">●</a></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">1984, orwell</th><td class="old-key"><a href="../books/1984/index.html">[R]</a> [B]</td><td>○</td><td></td><td>○</td><td></td><td><a href="../books/1984/index.html" aria-label="entry for 1984">●</a></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">animal farm, orwell</th><td class="old-key"><a href="../books/animal-farm/index.html">[R]</a> [B]</td><td>○</td><td></td><td>○</td><td></td><td><a href="../books/animal-farm/index.html" aria-label="entry for animal farm">●</a></td><td></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://svn-archive.torproject.org/svn/projects/design-paper/tor-design.pdf">tor: the second-generation onion router</a>, dingledine, mathewson and syverson <span class="d">2004</span></th><td class="old-key"><a href="../papers/tor/index.html">[R]</a> [P]</td><td></td><td>○</td><td>○</td><td></td><td><a href="../papers/tor/index.html" aria-label="entry for tor: the second-generation onion router">●</a></td><td><a href="https://svn-archive.torproject.org/svn/projects/design-paper/tor-design.pdf" aria-label="source for tor: the second-generation onion router">●</a></td><td><a href="../papers/tor/index.html#summary" aria-label="summary for tor: the second-generation onion router">●</a></td><td></td></tr>
+<tr><th scope="row"><a href="https://www.freehaven.net/anonbib/cache/BaKaMaMeMo_13.pdf">AnoA: a framework for analyzing anonymous communication protocols</a> <span class="d">2013</span></th><td class="old-key">[U] [P]</td><td></td><td>○</td><td></td><td>○</td><td></td><td><a href="https://www.freehaven.net/anonbib/cache/BaKaMaMeMo_13.pdf" aria-label="source for AnoA: a framework for analyzing anonymous communication protocols 2013">●</a></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://www.freehaven.net/anonbib/cache/chaum-mix.pdf">untraceable electronic mail, return addresses, and digital pseudonyms</a>, chaum</th><td class="old-key">[U] [P]</td><td></td><td>○</td><td></td><td>○</td><td></td><td><a href="https://www.freehaven.net/anonbib/cache/chaum-mix.pdf" aria-label="source for untraceable electronic mail">●</a></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://www.cs.huji.ac.il/~dolev/pubs/dolev-yao-ieee-01056650.pdf">on the security of public key protocols</a>, dolev and yao</th><td class="old-key">[U] [P]</td><td></td><td>○</td><td></td><td>○</td><td></td><td><a href="https://www.cs.huji.ac.il/~dolev/pubs/dolev-yao-ieee-01056650.pdf" aria-label="source for on the security of public key protocols">●</a></td><td></td><td></td></tr>
+<tr><th scope="row">how the internet works <span class="d">2002</span></th><td class="old-key">[U] [P]</td><td></td><td>○</td><td></td><td>○</td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://www.freehaven.net/anonbib/cache/ccs2014-mators.pdf">(nothing else) MATor(s): monitoring the anonymity of tor's path selection</a> <span class="d">2014</span></th><td class="old-key">[U] [P]</td><td></td><td>○</td><td></td><td>○</td><td></td><td><a href="https://www.freehaven.net/anonbib/cache/ccs2014-mators.pdf" aria-label="source for (nothing else) MATor(s): monitoring the anonymity of tor&#x27;s path selection 2014">●</a></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://eprint.iacr.org/2011/308.pdf">provably secure and practical onion routing</a> <span class="d">2011</span></th><td class="old-key">[U] [P]</td><td></td><td>○</td><td></td><td>○</td><td></td><td><a href="https://eprint.iacr.org/2011/308.pdf" aria-label="source for provably secure and practical onion routing 2011">●</a></td><td></td><td></td></tr>
+<tr><th scope="row">UC-OR companion: prerequisites primer</th><td class="old-key">[U] [P]</td><td></td><td>○</td><td></td><td>○</td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row"><a href="https://bblanche.gitlabpages.inria.fr/proverif/manual.pdf">proverif: automatic cryptographic protocol verifier, user manual and tutorial</a>, blanchet, smyth, cheval and sylvestre</th><td class="old-key">[U] [P]</td><td></td><td>○</td><td></td><td>○</td><td></td><td><a href="https://bblanche.gitlabpages.inria.fr/proverif/manual.pdf" aria-label="source for proverif: automatic cryptographic protocol verifier">●</a></td><td></td><td></td></tr>
+<tr><th scope="row">detecting lies and deceit, aldert vrij</th><td class="old-key">[U] [B]</td><td>○</td><td></td><td></td><td>○</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table></div>
 </main>
 <!-- nav -->
-<nav class="site">
+<nav class="site" aria-label="Site directory">
 <p class="prompt"><a href="../../index.html">lot0x2c:~$</a></p>
 <ul class="tree">
 <li class="f folder-home"><details><summary><a href="../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../../home/now/index.html">now</a></li><li><a href="../../home/about/index.html">about</a></li><li><a href="../../home/desk/index.html">desk</a></li><li><a href="../../home/contact/index.html">contact</a></li></ul></details></li>

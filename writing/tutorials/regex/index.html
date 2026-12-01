@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>regex · lot0x2c</title>
-<link rel="stylesheet" href="../../../style.css?v=a1bc6269">
-<script src="../../../switches.js"></script>
+<link rel="stylesheet" href="../../../style.css?v=2936bd13">
+<script src="../../../switches.js?v=723bdb39"></script>
 </head>
 <body>
 <main>
 <p class="back"><a href="../../index.html">writing</a> / <a href="../index.html">tutorials</a> / <span class="cwd">regex</span></p>
 <h1>regex</h1>
-<table class="meta">
-<tr><th>created</th><td>2026-11-23</td></tr>
-<tr><th>modified</th><td>2026-11-28</td></tr>
-<tr><th>status</th><td><span class="st st-stable">[stable]</span></td></tr>
-<tr><th>tags</th><td>tools, theory</td></tr>
+<table class="meta publication-meta">
+<caption>tutorial details</caption>
+<tr><th scope="row">created</th><td>2026-11-23</td></tr>
+<tr><th scope="row">modified</th><td>2026-11-28</td></tr>
+<tr><th scope="row">status</th><td><span class="st st-stable">[stable]</span></td></tr>
+<tr><th scope="row">tags</th><td>tools, theory</td></tr>
 </table>
 <p>A regular expression (regex) is a pattern that describes a set of
 strings. You give a regex engine a pattern and some text, and it tells you
@@ -85,11 +86,13 @@ the named classes (and they don't tell you). To them, <code>[[:digit:]]</code> m
 <summary>Repetition</summary>
 <span id="repetition"></span>
 <table>
+<thead>
 <tr>
-<th>quantifier</th>
-<th>means</th>
-<th>example</th>
+<th scope="col">quantifier</th>
+<th scope="col">means</th>
+<th scope="col">example</th>
 </tr>
+</thead>
 <tr>
 <td><code>*</code></td>
 <td>zero or more</td>
@@ -230,11 +233,13 @@ up and try another). Take <code>^(a+)+$</code> and a row of "a"s followed by a
 between the two pluses, and the engine tries them all before it gives up.</p>
 <p>I timed it on my laptop (each figure is one run) ::</p>
 <table>
+<thead>
 <tr>
-<th>number of "a"s</th>
-<th>Python 3.13</th>
-<th>Node 24</th>
+<th scope="col">number of "a"s</th>
+<th scope="col">Python 3.13</th>
+<th scope="col">Node 24</th>
 </tr>
+</thead>
 <tr>
 <td>20</td>
 <td>0.025 s</td>
@@ -275,7 +280,7 @@ for anything that nests.</p>
 </details>
 </main>
 <!-- nav -->
-<nav class="site">
+<nav class="site" aria-label="Site directory">
 <p class="prompt"><a href="../../../index.html">lot0x2c:~$</a></p>
 <ul class="tree">
 <li class="f folder-home"><details><summary><a href="../../../index.html">home</a><span class="sl">/</span></summary><ul><li><a href="../../../home/now/index.html">now</a></li><li><a href="../../../home/about/index.html">about</a></li><li><a href="../../../home/desk/index.html">desk</a></li><li><a href="../../../home/contact/index.html">contact</a></li></ul></details></li>
