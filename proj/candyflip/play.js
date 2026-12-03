@@ -1,6 +1,7 @@
 // playground: highlight typed code in both themes and print the matching config
 (function () {
 	"use strict";
+	if (document.documentElement.dataset.js === "no") return;
 
 	// palettes, as in the theme files
 	var PALETTES = {

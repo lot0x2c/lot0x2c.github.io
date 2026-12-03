@@ -1,4 +1,4 @@
-if (navigator.clipboard && navigator.clipboard.writeText) {
+if (!(document.documentElement.dataset.js === "no") && navigator.clipboard && navigator.clipboard.writeText) {
   const status = document.querySelector(".copy-status");
   for (const address of document.querySelectorAll(".address-row code")) {
     const name = address.closest(".address-row").querySelector("dt").textContent.trim().replace(/^[^a-z]+/, "");

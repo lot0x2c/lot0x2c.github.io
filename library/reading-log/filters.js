@@ -1,3 +1,5 @@
+// skipped when the javascript switch is off
+if (!(document.documentElement.dataset.js === "no")) {
 const controls = document.querySelector(".chart-tools");
 const chart = document.querySelector(".matrix");
 const buttons = controls.querySelectorAll("button");
@@ -27,3 +29,4 @@ for (const button of buttons) {
 }
 selectFilter("all");
 controls.hidden = false;
+}

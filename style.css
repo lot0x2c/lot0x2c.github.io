@@ -3,27 +3,23 @@
 @font-face { font-family: "icons"; src: url(fonts/icons.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: "DejaVu Sans Mono"; src: url(fonts/DejaVuSansMono.woff2) format("woff2"); font-weight: normal; font-display: swap; }
 @font-face { font-family: "DejaVu Sans Mono"; src: url(fonts/DejaVuSansMono-Bold.woff2) format("woff2"); font-weight: bold; font-display: swap; }
-:root { --ff: "DejaVu Sans", sans-serif; color-scheme: light; --bg:#ffffff; --text:#111111; --muted:#666666; --link:#0000cc; --bar1:#eeeeee; --bar2:#eeeeee; --head:#111111; --teal:#444444; --panel:#f4f4f4; --line:#cccccc; --accent:#6b2a74; }
-:root[data-theme="dark"] { color-scheme: dark; --bg:#141414; --text:#dddddd; --muted:#999999; --link:#8cb4ff; --bar1:#262626; --bar2:#262626; --head:#eeeeee; --teal:#bbbbbb; --panel:#1e1e1e; --line:#3d3d3d; --accent:#c98ad6; }
+:root { --ff: "DejaVu Sans", sans-serif; color-scheme: light; --bg:#ffffff; --text:#111111; --muted:#666666; --link:#0000cc; --bar:#eeeeee; --head:#111111; --teal:#444444; --panel:#f4f4f4; --line:#cccccc; --accent:#6b2a74; }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#141414; --text:#dddddd; --muted:#999999; --link:#8cb4ff; --bar:#262626; --head:#eeeeee; --teal:#bbbbbb; --panel:#1e1e1e; --line:#3d3d3d; --accent:#c98ad6; }
 a { color: var(--link); }
 /* the font and theme switches at the bottom of the sidebar (switches.js) */
 :root[data-font="mono"] { --ff: "DejaVu Sans Mono", monospace; }
 :root { background: var(--bg); color: var(--text); }
 body { background: var(--bg); color: var(--text); max-width: 72ch; margin: 0; padding: 1em; font: 1em/1.6 var(--ff); overflow-wrap: anywhere; }
-p, ul, ol, pre, figure, details { margin-block: 1em; }
-details.n { margin: 0; }
+p, ul, ol, pre, details { margin-block: 1em; }
 h1, h2 { font-size: 1em; color: var(--head); }
-h1 { background: var(--bar1); }
-h2, summary { background: var(--bar2); }
-h1 { display: flex; align-items: center; gap: 0.8em; }
-.avatar { width: 64px; height: 64px; object-fit: cover; }
+h2, summary { background: var(--bar); }
 summary { cursor: pointer; font-weight: bold; color: var(--head); }
-details { margin: 1em 0; }
 details.n { margin: 0; }
 details.n summary { font-weight: normal; color: var(--text); background: none; }
 pre, code { font: 0.95em/1.5 "DejaVu Sans Mono", monospace; }
 pre { overflow-x: auto; background: var(--panel); padding: 0.6em; }
 img, svg { max-width: 100%; height: auto; }
+em, i, cite, dfn, var, address { font-style: normal; }
 table { display: block; overflow-x: auto; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.2em 1em 0.2em 0; }
 ul.posts, ul.reads { list-style: none; padding: 0; }
@@ -89,7 +85,7 @@ nav.site [aria-current] { color: var(--head); font-weight: bold; }
 nav.site .nh { color: var(--head); font-weight: bold; margin: 1em 0 0.1em; }
 @media (min-width: 800px) {
   body:has(> nav.site) { padding-left: calc(13.75rem + 2.6rem); }
-  nav.site { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; box-sizing: border-box; width: 13.75rem; height: 100vh; overflow-y: auto; margin: 0; padding: 1em .85rem 1em .45rem; border: 0; border-right: 1px solid var(--line); }
+  nav.site { display: flex; flex-direction: column; position: fixed; top: 0; left: 0; box-sizing: border-box; width: 13.75rem; height: 100vh; overflow-y: auto; scrollbar-gutter: stable; margin: 0; padding: 1em .85rem 1em .45rem; border: 0; border-right: 1px solid var(--line); }
 }
 .ft { position: sticky; bottom: 0; margin: 1.5em 0 0; padding: 0.4em 0 0.2em; background: var(--bg); border-top: 2px dotted var(--line); color: var(--muted); }
 .ft button { font: inherit; padding: 0; color: var(--link); background: none; border: 0; cursor: pointer; }
@@ -97,6 +93,7 @@ nav.site .nh { color: var(--head); font-weight: bold; margin: 1em 0 0.1em; }
 .ft button[aria-pressed="true"] { color: var(--text); font-weight: bold; cursor: default; text-decoration: none; }
 @media (min-width: 800px) { nav.site > .ft { margin-top: auto; padding-bottom: 0; } }
 nav.site .prompt { margin: 0 0 0.7em; }
+nav.site .prompt img { vertical-align: middle; margin: -0.15em 0.4em 0 0; border-radius: 50%; }
 nav.site .tree > li { margin-block: 0.25em; }
 nav.site .tree .sl { display: none; }
 nav.site .tree details > summary::before { content: "+"; color: var(--muted); }
@@ -136,6 +133,17 @@ nav.site .tree li > a {
   display: block;
   padding: 0.12em 0.45em;
   background-color: var(--row-bg);
+}
+
+/* Keep folder labels aligned even when their markup is indented. */
+nav.site .tree summary {
+  position: relative;
+  padding-inline-start: 1.65em;
+}
+nav.site .tree summary::before {
+  position: absolute;
+  inset-block-start: 0.12em;
+  inset-inline-start: 0.45em;
 }
 
 nav.site .tree > li > details > summary > a,
@@ -233,9 +241,9 @@ nav.site .tree > li > details > summary > a::after {
 .address-row button { margin-left: 0.6em; padding: 0.1em 0.25em; font: inherit; font-size: 0.85em; color: var(--link); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .copy-status { font-size: 0.9em; color: var(--muted); }
 
-.likes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr)); gap: 0 1.2em; margin-block: 1.5em; }
-.likes h2 { margin-top: 0; }
-.likes ul { list-style: disc; margin: 0; padding-left: 1.5em; max-height: 12.5em; overflow-y: auto; font-size: 0.9em; }
+.likes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14em, 100%), 1fr)); align-items: start; gap: 0.5em 1.2em; margin-block: 1.5em; }
+.likes details { margin: 0; }
+.likes ul { list-style: disc; margin: 0.5em 0 0; padding-left: 1.5em; font-size: 0.9em; }
 .likes li { margin: 0.1em 0; }
 
 
